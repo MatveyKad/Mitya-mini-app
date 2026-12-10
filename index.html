@@ -12,10 +12,10 @@
 
 .geo-status{margin:6px 0;font-size:14px;color:#526c7b;font-weight:500}.geo-link{display:block;margin:9px 0 4px;padding:12px;border-radius:10px;background:#e9f4fa;color:#176e99;text-align:center;text-decoration:none;font-size:14px;font-weight:700}.geo-edit,.geo-save{display:block;text-align:center;padding:11px 8px;border-radius:10px;margin-top:8px;font-size:14px;font-weight:600}.geo-edit{background:#fff;color:#176e99;border:1px solid #c6dbe7}.geo-save{background:#1676a5;color:white}.geo-block form{margin-top:12px}.geo-block label{display:block;font-size:13px;color:#526c7b;font-weight:500;line-height:1.4}.geo-block input{width:100%;min-width:0;padding:12px 10px;border:1px solid #b7cbd7;border-radius:10px;margin-top:6px;font:inherit;font-size:16px;color:#173c52;background:#fff}.geo-hint,.geo-error{font-size:12px;font-weight:400;line-height:1.4;margin:7px 0 0}.geo-hint{color:#526c7b}.geo-error{color:#a32828}.geo-link:focus-visible,.geo-block input:focus-visible{outline:3px solid #176e99;outline-offset:2px}
 
-.field-size{font-size:18px!important;line-height:1.3}.field-grid{font-size:13px;color:#526c7b}.drawing{border:1px solid #d9e6ee;border-radius:12px;background:white;padding:6px;margin-top:12px;overflow:hidden}.drawing svg{width:100%;height:auto;display:block}.drawing svg text{font-size:12px;fill:#173c52;font-family:system-ui,sans-serif}
+.field-size{font-size:18px!important;line-height:1.3}.field-grid{font-size:13px;color:#526c7b}.drawing{border:1px solid #d9e6ee;border-radius:12px;background:white;padding:6px;margin-top:12px;overflow:hidden}.drawing svg{width:100%;height:auto;display:block}.drawing svg text{font-family:Arial,sans-serif}
 
-.drawing{padding:0;overflow:auto;max-height:75vh}.drawing svg{width:100%;min-width:420px;height:auto;display:block}.drawing svg text{font-family:Arial,sans-serif;font-size:inherit;fill:#222}.drawing svg .pile{stroke:#248b8b}.field-grid{margin-bottom:8px}.drawing-hint{font-size:12px;color:#526c7b;margin:7px 0 0}
-#field-select,#order-select{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #b7cbd7;border-radius:10px;background:#fff;color:#173c52;font:inherit}#field-select-label,#order-select-label{font-size:13px;color:#526c7b} </style>
+.drawing{padding:0;overflow:auto;max-height:75vh}.drawing svg{width:100%;min-width:420px;height:auto;display:block}.drawing svg text{font-family:Arial,sans-serif}.drawing svg .pile{stroke:#248b8b}.field-grid{margin-bottom:8px}.drawing-hint{font-size:12px;color:#526c7b;margin:7px 0 0}
+#field-select,#order-select{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #b7cbd7;border-radius:10px;background:#fff;color:#173c52;font:inherit}#field-select-label,#order-select-label{font-size:13px;color:#526c7b} #worker-drawing .drawing{max-height:none;overflow:auto}#worker-drawing svg{min-width:0;max-width:none}#worker-drawing svg text{font-family:Arial,sans-serif} .worker-zoom{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.worker-zoom button{width:auto;flex:1 1 auto;padding:9px;background:#fff;border:1px solid #c6dbe7;border-radius:8px;color:#176e99;font-size:13px}.worker-zoom output{font-weight:700;font-size:13px}#worker-drawing.expanded{position:fixed;inset:0;z-index:1000;background:white;padding:12px;overflow:auto}#worker-drawing.expanded .worker-zoom{position:sticky;top:0;background:white;z-index:2;padding:6px 0}#worker-dimensions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#worker-dimensions table{border-collapse:collapse;font-size:13px}#worker-dimensions caption{font-weight:700;text-align:left}#worker-dimensions th,#worker-dimensions td{padding:5px;border-bottom:1px solid #dce7ee;text-align:left}#worker-dimensions td:last-child{text-align:right}</style>
 </head>
 <body>
 <main>
@@ -30,7 +30,7 @@
 <div id="field-plan" hidden>
 <div class="arrival"><span>Дата объекта · тест</span><strong id="field-date"></strong></div>
 <div class="pair"><div class="stat"><span>Длина × ширина</span><strong id="field-size" class="field-size"></strong></div><div class="stat"><span>Количество свай</span><strong id="field-count"></strong></div></div>
-<p class="field-grid" id="field-grid"></p><div class="drawing"><svg id="field-svg" viewBox="0 0 720 864" role="img" aria-label="Учебный размерный чертёж свайного поля"></svg></div><p class="drawing-hint">На узком экране чертёж можно прокручивать по горизонтали.</p>
+<p class="field-grid" id="field-grid"></p><div id="worker-drawing"><div class="worker-zoom"><button id="worker-expand" type="button">⛶ На весь экран</button><button id="worker-minus" type="button" aria-label="Уменьшить">−</button><output id="worker-percent">100%</output><button id="worker-plus" type="button" aria-label="Увеличить">+</button><button id="worker-fit" type="button">Уместить</button></div><div class="drawing"><svg id="field-svg" role="img" aria-label="Учебный размерный чертёж свайного поля"></svg></div><div id="worker-dimensions"></div></div><p class="drawing-hint">На узком экране чертёж можно прокручивать по горизонтали.</p>
 </div><p class="note">Учебный геометрический эскиз, не проект фундамента. Несущая способность не рассчитана; требуется проверка специалистом.</p>
 </article><button class="primary" type="button" data-screen="order">Карточка заказа</button><button class="back" type="button" data-screen="menu">← Главное меню</button></section>
 <section id="order" hidden aria-labelledby="order-title">
@@ -62,12 +62,12 @@
 </article>
 <button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button>
 </section>
-<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.8</span></footer>
+<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.9</span></footer>
 </main>
-<script>
+<script src="pile-drawing-v1.js"></script><script>
 "use strict";
 const screens=["menu","field","order"];
-function show(id){if(!screens.includes(id))return;for(const name of screens){document.getElementById(name).hidden=name!==id;}const active=document.getElementById(id);const target=active.querySelector("h2,button");if(target)target.focus({preventScroll:true});window.scrollTo(0,0);}
+function show(id){if(!screens.includes(id))return;if(workerExpanded)expandWorker(false);for(const name of screens){document.getElementById(name).hidden=name!==id;}const active=document.getElementById(id);const target=active.querySelector("h2,button");if(target)target.focus({preventScroll:true});window.scrollTo(0,0);}
 document.querySelectorAll("[data-screen]").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
 
 const demoPlan=Object.freeze({date:"Учебный пример",length:1500,width:750,rows:8,columns:4,count:32});
@@ -144,55 +144,38 @@ function axisPositions(total,n){
  const step=Math.floor(total/(n-1));
  return Array.from({length:n},(_,i)=>i===n-1?total:i*step);
 }
+
+const wEl=id=>document.getElementById(id);
+let workerWidth=850,workerZoom=1,workerFit=false,workerExpanded=false;
+function zoomWorker(){wEl("field-svg").style.width=workerFit?"100%":Math.round(workerWidth*workerZoom)+"px";wEl("worker-percent").textContent=workerFit?"Вписано":Math.round(workerZoom*100)+"%";}
+function expandWorker(v){workerExpanded=v;wEl("worker-drawing").className=v?"expanded":"";wEl("worker-expand").textContent=v?"Закрыть полный экран":"⛶ На весь экран";if(v){workerZoom=1;workerFit=false;zoomWorker();}}
+wEl("worker-expand").addEventListener("click",()=>expandWorker(!workerExpanded));
+wEl("worker-plus").addEventListener("click",()=>{workerFit=false;workerZoom=Math.min(3,workerZoom+.25);zoomWorker();});
+wEl("worker-minus").addEventListener("click",()=>{workerFit=false;workerZoom=Math.max(.75,workerZoom-.25);zoomWorker();});
+wEl("worker-fit").addEventListener("click",()=>{workerFit=true;zoomWorker();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&workerExpanded)expandWorker(false);});
+function workerTables(xx,yy){
+ const root=wEl("worker-dimensions");root.replaceChildren();
+ for(const [name,values] of [["По ширине, см",xx],["По длине, см",yy]]){
+ const t=document.createElement("table"),cap=document.createElement("caption");cap.textContent=name;t.appendChild(cap);
+ const row=(tag,vals)=>{const tr=document.createElement("tr");for(const val of vals){const td=document.createElement(tag);td.textContent=val;tr.appendChild(td);}t.appendChild(tr);};
+ row("th",["Отметка","Шаг"]);for(let i=0;i<values.length;i++)row("td",[formatAmount.format(values[i]),i?formatAmount.format(values[i]-values[i-1]):"—"]);root.appendChild(t);
+ }
+}
 function renderField(plan){
  if(!plan)return;
- document.getElementById("field-empty").hidden=true;
- document.getElementById("field-plan").hidden=false;
- document.getElementById("field-date").textContent=plan.date;
- const metres=v=>formatAmount.format(v/100)+" м";
- document.getElementById("field-size").textContent=metres(plan.length)+" × "+metres(plan.width);
- document.getElementById("field-count").textContent=plan.count+" шт.";
- document.getElementById("field-grid").textContent="Сетка: "+plan.rows+" × "+plan.columns+" · размеры в см, по осям свай";
- const svg=document.getElementById("field-svg"),ns="http://www.w3.org/2000/svg";
- svg.replaceChildren();
- const add=(tag,attrs,label,parent=svg)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(label!==undefined)el.textContent=label;parent.appendChild(el);return el;};
- const xcm=axisPositions(plan.width,plan.columns),ycm=axisPositions(plan.length,plan.rows);
- const steps=a=>a.slice(1).map((v,i)=>v-a[i]);
- const minStep=Math.min(...steps(xcm),...steps(ycm));
- const scale=Math.min(Math.max(.39,74/minStep),6000/Math.max(plan.length,plan.width));
- const left=270,top=145,w=plan.width*scale,h=plan.length*scale,W=Math.max(720,left+w+155),H=top+h+134;
- const x=v=>left+v*scale,y=v=>top+h-v*scale;
- svg.setAttribute("viewBox","0 0 "+W+" "+H);
- add("rect",{x:0,y:0,width:W,height:H,fill:"#fff"});
- const defs=add("defs",{}),marker=add("marker",{id:"pile-arrow",markerWidth:6,markerHeight:6,refX:5.5,refY:3,orient:"auto-start-reverse"},undefined,defs);
- add("path",{d:"M0 0 L6 3 L0 6 Z",fill:"#222"},undefined,marker);
- const arrow={"marker-start":"url(#pile-arrow)","marker-end":"url(#pile-arrow)"};
- const line=(x1,y1,x2,y2,extra={})=>add("line",{x1,y1,x2,y2,stroke:"#222","stroke-width":1.05,...extra});
- const txt=(px,py,label,size=18,angle=0,anchor="middle")=>add("text",{x:px,y:py,"font-size":size,"font-style":"italic","text-anchor":anchor,transform:"rotate("+angle+" "+px+" "+py+")"},label);
- const axis={stroke:"#c3a04b","stroke-width":1.2,"stroke-dasharray":"14 5 2 5"};
- const labelSize=Math.max(5,Math.min(18,minStep*scale*.30));
- for(const v of xcm){line(x(v),top,x(v),y(0),axis);line(x(v),top-6,x(v),top-45);}
- for(const v of ycm){line(left,y(v),x(plan.width),y(v),axis);line(left-104,y(v),left-6,y(v));add("circle",{cx:left-104,cy:y(v),r:2,fill:"#222"});txt(left-121,y(v)+5,v,labelSize,0,"end");}
- for(let i=1;i<xcm.length;i++){const a=xcm[i-1],b=xcm[i];line(x(a),top-39,x(b),top-39,arrow);txt((x(a)+x(b))/2,top-50,b-a,labelSize);}
- for(const v of [0,plan.width])line(x(v),top-48,x(v),top-90);
- line(left,top-78,x(plan.width),top-78,arrow);txt(left+w/2,top-90,plan.width,21);
- line(left-104,top,left-104,y(0));
- for(let i=1;i<ycm.length;i++){const a=ycm[i-1],b=ycm[i];line(left-45,y(a),left-45,y(b),arrow);txt(left-58,(y(a)+y(b))/2,b-a,labelSize,-90);}
- const mark=Math.min(6,Math.max(1,minStep*scale*.25));
- for(const a of xcm)for(const b of ycm)add("rect",{class:"pile",x:x(a)-mark/2,y:y(b)-mark/2,width:mark,height:mark,fill:"#fff",stroke:"#248b8b","stroke-width":Math.min(2,mark*.45)});
- // Diagonal passes through the exact corner pile centres, not the symbol edges.
- line(left,top,left+w,top+h,arrow);
- const angle=Math.atan2(h,w),norm=Math.hypot(w,h);
- const diagonal=(Math.round(Math.hypot(plan.length,plan.width)*10)/10).toFixed(1).replace(".",",");
- txt(left+w/2+h/norm*15,top+h/2-w/norm*15,diagonal,20,angle*180/Math.PI);
- const stampY=H-78,stampX=22,stampEnd=W-22,split=262,stampColor="#242286";
- add("rect",{x:stampX,y:stampY,width:stampEnd-stampX,height:59,stroke:stampColor,"stroke-width":1.4,fill:"none"});
- for(const xx of [130,199,split])line(xx,stampY,xx,stampY+59,{stroke:stampColor});
- for(const yy of [stampY+19,stampY+39])line(stampX,yy,split,yy,{stroke:stampColor});
- txt(76,stampY+53,"№ докум.",12);txt(164,stampY+53,"Подп.",12);txt(231,stampY+53,"Дата",12);
- txt((split+stampEnd)/2,stampY+37,"Тестовый объект, "+plan.count+" шт.",Math.min(24,(stampEnd-split)/13));
- add("text",{x:stampX,y:stampY-15,"font-size":12,fill:"#444"},"Размеры в см, по осям свай");
- add("text",{x:W-22,y:stampY-15,"font-size":11,"text-anchor":"end",fill:"#444"},"ТЕСТ · НЕ ДЛЯ МОНТАЖА");
+ const coords=[];for(const y of axisPositions(plan.length,plan.rows))for(const x of axisPositions(plan.width,plan.columns))coords.push({x,y});
+ if(coords.length!==plan.count)return;
+ wEl("field-empty").hidden=true;wEl("field-plan").hidden=false;
+ wEl("field-date").textContent=plan.date;
+ wEl("field-size").textContent=formatAmount.format(plan.length/100)+" м × "+formatAmount.format(plan.width/100)+" м";
+ wEl("field-count").textContent=plan.count+" шт.";
+ wEl("field-grid").textContent="Размеры в см, по осям свай · предварительная геометрия";
+ // Legacy rectangular test payloads have one corner-to-corner diagonal.
+ // Irregular plans and explicitly chosen diagonals require a future server-backed order format.
+ const p={...plan,unit:2,points:coords,diagonals:[0,coords.length-1],diagonalPairs:[[0,1]]};
+ const out=window.MityaDrawing.draw(wEl("field-svg"),p,coords);
+ workerWidth=out.width;workerZoom=1;workerFit=false;zoomWorker();workerTables(out.xx,out.yy);
 }
 document.getElementById("field-example").addEventListener("click",()=>{if(!loadedPlans.length)selectOrder(demoPlan);});
 function parseFieldList(raw){
