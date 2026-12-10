@@ -29,8 +29,8 @@
 <div id="sketch-tools" class="sketch-tools" hidden><h3>Фото чертежа</h3><p>Фото остаётся в браузере. В этой версии точки отмечаются вручную: нажимай на центры нужных свай, зачёркнутые пропускай. Повторное нажатие на отмеченную точку удаляет её.</p><label for="sketch-file">Прикрепить фотографию</label><input id="sketch-file" type="file" accept="image/png,image/jpeg,image/webp">
 <div id="sketch-wrap" class="sketch-wrap" hidden><img id="sketch-image" alt="Учебный исходный чертёж"><svg id="sketch-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Ручная разметка свай"></svg></div>
 <button id="sketch-example" type="button">Загрузить согласованный пример · 41 свая</button><div class="grid"><button id="sketch-undo" type="button">Отменить точку</button><button id="sketch-clear" type="button">Очистить точки</button></div><p id="sketch-count" class="sketch-count" aria-live="polite"></p><p>Автоматическое распознавание фото пока не подключено. Без подтверждённых размеров выводится эскиз без масштаба; размеры вынесенной сваи не выдумываются.</p></div>
-<label for="field-comment">Комментарий к свайному полю</label><textarea id="field-comment" placeholder="Например: 8 рядов по 5; добавь одну сваю в ряд 5 справа" style="min-height:85px"></textarea><button id="build" class="primary">Построить чертёж</button><div id="grid-editor" class="grid-editor" hidden><h3>Редактирование схемы</h3><p id="grid-base"></p><p id="grid-status" class="count" aria-live="polite"></p><p>Нажми на свободное место внутри заданного контура, чтобы добавить сваю. Нажми на существующую — чтобы удалить. Габариты фиксированы. Для выхода за контур сначала явно измени длину или ширину. Размеры предварительные.</p><div class="drawing"><svg id="grid-svg" viewBox="0 0 680 820" role="img" aria-label="Редактируемый эскиз свай"></svg></div><div class="grid"><button id="grid-undo" type="button">Отменить действие</button><button id="grid-reset" type="button">Восстановить основу</button></div><label for="grid-comment-row">Номер ряда сверху</label><input id="grid-comment-row" type="number" min="1" step="1"><div class="grid"><button id="grid-left" type="button">Добавить в левой части ряда</button><button id="grid-right" type="button">Добавить в правой части ряда</button></div><button id="grid-apply-comment" type="button">Применить комментарий</button><small>Поддерживаются команды: «8 рядов по 5», «добавь одну сваю в ряд 5 справа» (или слева), «удали сваю в ряду 5 столбец 2». Остальные формулировки пока сохраняются как пояснение, без автоматических правок.</small><button id="grid-finish" class="primary" type="button">Проверить готовый эскиз</button></div><div id="field-empty" hidden></div><div id="field-plan" hidden><div class="grid"><p id="field-date"></p><p id="field-size"></p></div><strong id="field-count"></strong><p id="field-grid"></p><div class="diag-tools"><button id="diag-mode" type="button" aria-pressed="false">Разметить диагонали</button><p>Нажимай на сваи попарно: 1 и 2 — первая диагональ, 3 и 4 — вторая, 5 и 6 — третья. Можно остановиться после любой пары. Между 2 и 3 линии не будет. Контур и размеры остаются отдельно.</p><div class="grid"><button id="diag-undo" type="button">Убрать последний номер</button><button id="diag-clear" type="button">Сбросить диагонали</button></div><div class="grid"><label>Диагональ от номера<input id="diag-from" type="number" min="1" step="1" value="1"></label><label>До номера<input id="diag-to" type="number" min="1" step="1" value="2"></label></div><button id="diag-add-pair" type="button">Соединить другие отмеченные точки</button><button id="diag-remove-pair" type="button">Убрать последнюю диагональ</button><p id="diag-list" aria-live="polite"></p></div><div id="tech-view"><div class="zoom-bar"><button id="view-expand" type="button" aria-pressed="false">⛶ На весь экран</button><button id="view-minus" type="button" aria-label="Уменьшить">−</button><output id="view-percent">100%</output><button id="view-plus" type="button" aria-label="Увеличить">+</button><button id="view-fit" type="button">Уместить</button><button id="view-diag" type="button" aria-pressed="false">Диагонали</button></div><p class="view-note">Чертёж можно прокручивать. Близкие размерные отметки вынесены в таблицы ниже без изменения координат свай.</p><div class="drawing" id="final-drawing"><svg id="field-svg" role="img" aria-label="Учебный чертёж с выбором диагоналей"></svg></div><div id="view-dimensions" class="dim-tables"></div></div><p class="note">Геометрический эскиз, несущая способность не рассчитана. Не для монтажа без проверки специалистом.</p><button id="confirm" class="primary">✓ Подтвердить (тест)</button><label>Что исправить?<textarea id="feedback" placeholder="Например: неправильная длина" style="min-height:65px"></textarea></label><button id="correct">Уточнить исправление</button></div></section>
-<p id="error" role="alert"></p><p id="notice" aria-live="polite"></p><footer>МИТЯ · Кабинет Виктора · демо 0.9</footer></main><script>
+<label for="field-comment">Комментарий к свайному полю</label><textarea id="field-comment" placeholder="Например: 8 рядов по 5; добавь одну сваю в ряд 5 справа" style="min-height:85px"></textarea><button id="build" class="primary">Построить чертёж</button><div id="grid-editor" class="grid-editor" hidden><h3>Редактирование схемы</h3><p id="grid-base"></p><p id="grid-status" class="count" aria-live="polite"></p><p>Нажми на свободное пересечение — свая автоматически встанет ровно по осям. Нажми на существующую для удаления. Для сдвига ряда или столбца используй настройки осей.</p><label for="grid-placement">Установка свай</label><select id="grid-placement"><option value="snap">По существующим осям</option><option value="new">Новая ось (намеренно)</option></select><div class="drawing"><svg id="grid-svg" viewBox="0 0 680 820" role="img" aria-label="Редактируемый эскиз свай"></svg></div><div class="grid"><button id="grid-undo" type="button">Отменить действие</button><button id="grid-reset" type="button">Восстановить основу</button></div><div class="order-reminder"><strong>Переместить целую ось</strong><small>Все сваи на этой оси перемещаются вместе. Габариты неизменны.</small><label for="axis-direction">Направление</label><select id="axis-direction"><option value="x">Вертикальная — от левого края</option><option value="y">Горизонтальная — от верхнего края</option></select><label for="axis-old">Текущая отметка</label><select id="axis-old"></select><label for="axis-new">Новая отметка, см</label><input id="axis-new" inputmode="decimal"><button id="axis-move" type="button">Переместить ось и сваи</button></div><label for="grid-comment-row">Номер ряда сверху</label><input id="grid-comment-row" type="number" min="1" step="1"><div class="grid"><button id="grid-left" type="button">Добавить в левой части ряда</button><button id="grid-right" type="button">Добавить в правой части ряда</button></div><button id="grid-apply-comment" type="button">Применить комментарий</button><small>Поддерживаются команды: «8 рядов по 5», «добавь одну сваю в ряд 5 справа» (или слева), «удали сваю в ряду 5 столбец 2». Остальные формулировки пока сохраняются как пояснение, без автоматических правок.</small><button id="grid-finish" class="primary" type="button">Проверить готовый эскиз</button></div><div id="field-empty" hidden></div><div id="field-plan" hidden><div class="grid"><p id="field-date"></p><p id="field-size"></p></div><strong id="field-count"></strong><p id="field-grid"></p><div class="diag-tools"><button id="diag-mode" type="button" aria-pressed="false">Разметить диагонали</button><p>Нажимай на сваи попарно: 1 и 2 — первая диагональ, 3 и 4 — вторая, 5 и 6 — третья. Можно остановиться после любой пары. Между 2 и 3 линии не будет. Контур и размеры остаются отдельно.</p><div class="grid"><button id="diag-undo" type="button">Убрать последний номер</button><button id="diag-clear" type="button">Сбросить диагонали</button></div><div class="grid"><label>Диагональ от номера<input id="diag-from" type="number" min="1" step="1" value="1"></label><label>До номера<input id="diag-to" type="number" min="1" step="1" value="2"></label></div><button id="diag-add-pair" type="button">Соединить другие отмеченные точки</button><button id="diag-remove-pair" type="button">Убрать последнюю диагональ</button><p id="diag-list" aria-live="polite"></p></div><div id="tech-view"><div class="zoom-bar"><button id="view-expand" type="button" aria-pressed="false">⛶ На весь экран</button><button id="view-minus" type="button" aria-label="Уменьшить">−</button><output id="view-percent">100%</output><button id="view-plus" type="button" aria-label="Увеличить">+</button><button id="view-fit" type="button">Уместить</button><button id="view-diag" type="button" aria-pressed="false">Диагонали</button></div><p class="view-note">Чертёж можно прокручивать. Близкие размерные отметки вынесены в таблицы ниже без изменения координат свай.</p><div class="drawing" id="final-drawing"><svg id="field-svg" role="img" aria-label="Учебный чертёж с выбором диагоналей"></svg></div><div id="view-dimensions" class="dim-tables"></div></div><p class="note">Геометрический эскиз, несущая способность не рассчитана. Не для монтажа без проверки специалистом.</p><button id="confirm" class="primary">✓ Подтвердить (тест)</button><label>Что исправить?<textarea id="feedback" placeholder="Например: неправильная длина" style="min-height:65px"></textarea></label><button id="correct">Уточнить исправление</button></div></section>
+<p id="error" role="alert"></p><p id="notice" aria-live="polite"></p><footer>МИТЯ · Кабинет Виктора · демо 0.10</footer></main><script src="pile-drawing-v1.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id),formatAmount=new Intl.NumberFormat("ru-RU");
 const state=new Map([1,2,3,4].map(n=>[n,[]]));let unit=0,selected=null,editing=null,nextId=1,preview=null;let sketchPoints=[],sketchUrl=null,sketchSource="",sketchHistory=[];let gridDraft=null,gridUndo=[];let diagMode=false,diagram=null;let viewZoom=1,viewExpanded=false,viewFit=false,technicalWidth=900;
@@ -139,27 +139,65 @@ function parseGridComment(raw){
  return {base:base?[+base[1],+base[2]]:null,add:add?[+add[1],add[2]==="справа"?1:-1]:null,remove:remove?[+remove[1],+remove[2]]:null};
 }
 function saveGridUndo(){gridDraft.diagonals=[];gridDraft.diagonalPairs=[];gridUndo.push(gridDraft.points.map(p=>({...p})));if(gridUndo.length>100)gridUndo.shift();}
+
+const nearAxis=(a,b)=>Math.abs(a-b)<1e-8;
+function gridAxes(p,key){
+ const bounds=key==="x"?[.18,.82]:[.12,.88],out=[];
+ for(const v of [...bounds,...p.points.map(q=>q[key])].sort((a,b)=>a-b))if(!out.length||!nearAxis(out.at(-1),v))out.push(v);
+ return out;
+}
+function closestAxis(values,v){return values.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);}
+function snapGridPoint(p,x,y,explicit=false){
+ const ax=closestAxis(gridAxes(p,"x"),x),ay=closestAxis(gridAxes(p,"y"),y);
+ return {x:!explicit||Math.abs(ax-x)*680<=18?ax:x,y:!explicit||Math.abs(ay-y)*820<=18?ay:y};
+}
 function editGridPoint(x,y){
- if(!gridDraft||!Number.isFinite(x)||!Number.isFinite(y)||x<.025||x>.975||y<.025||y>.975)return false;
- const i=gridDraft.points.findIndex(p=>Math.hypot((p.x-x)*680,(p.y-y)*820)<17);
- if(i<0&&!insideContour({x,y})){error("Точка вне заданных габаритов. Добавь сваю внутри контура или явно измени размеры.");return false;}
- if(i<0&&gridDraft.points.length>=400){error("Максимум 400 свай.");return false;}
- saveGridUndo();if(i>=0)gridDraft.points.splice(i,1);else gridDraft.points.push({x,y});invalidate();drawGrid();return true;
+ if(!gridDraft||!Number.isFinite(x)||!Number.isFinite(y))return false;
+ const i=gridDraft.points.findIndex(p=>Math.hypot((p.x-x)*680,(p.y-y)*820)<13);
+ if(i>=0){saveGridUndo();gridDraft.points.splice(i,1);invalidate();drawGrid();return true;}
+ if(!insideContour({x,y})){error("Точка вне заданных габаритов.");return false;}
+ const p=snapGridPoint(gridDraft,x,y,$("grid-placement").value==="new");
+ if(gridDraft.points.some(q=>nearAxis(p.x,q.x)&&nearAxis(p.y,q.y))){notice("На ближайшем пересечении уже есть свая. Выбери свободное пересечение.");return false;}
+ if(gridDraft.points.length>=400){error("Максимум 400 свай.");return false;}
+ try{cmPoints({...gridDraft,points:[...gridDraft.points,p]});}catch(e){error(e.message);return false;}
+ saveGridUndo();gridDraft.points.push(p);invalidate();drawGrid();notice("Свая установлена по осям. Размеры пересчитаны.");return true;
 }
 function addAtRow(row,side){
- if(!gridDraft||!Number.isInteger(row)||row<1||row>gridDraft.rows)throw Error("Укажи существующий ряд сверху.");
+ if(!gridDraft||!Number.isInteger(row))throw Error("Укажи существующий ряд сверху.");
+ const y=gridAxes(gridDraft,"y")[row-1];if(y===undefined)throw Error("Укажи существующий ряд сверху.");
  if(gridDraft.points.length>=400)throw Error("Максимум 400 свай.");
- const y=gridDraft.rows===1?.5:.12+.76*(row-1)/(gridDraft.rows-1);
- const rowPoints=gridDraft.points.filter(p=>Math.abs(p.y-y)<.00001);
- if(!rowPoints.length)throw Error("Ряд пуст. Добавь сваю нажатием на схему.");
- const axes=[.18,...rowPoints.map(p=>p.x),.82].sort((a,b)=>a-b);
- const gaps=axes.slice(1).map((b,i)=>({a:axes[i],b})).filter(g=>g.b-g.a>=.035);
- if(!gaps.length)throw Error("В выбранном ряду нет свободного интервала. Уточни расположение на схеме.");
- const gap=side===1?gaps.at(-1):gaps[0],x=(gap.a+gap.b)/2;
- if(!insideContour({x,y}))throw Error("Точка вне заданных размеров.");
- saveGridUndo();gridDraft.points.push({x,y,row});invalidate();drawGrid();
-
+ const rowPoints=gridDraft.points.filter(p=>nearAxis(p.y,y)),axes=gridAxes(gridDraft,"x"),free=axes.filter(x=>!rowPoints.some(q=>nearAxis(q.x,x)));
+ let x;
+ if(free.length)x=side===1?free.at(-1):free[0];
+ else{const gaps=axes.slice(1).map((b,i)=>({a:axes[i],b})).filter(g=>g.b-g.a>=.035);if(!gaps.length)throw Error("Нет свободного интервала.");const gap=side===1?gaps.at(-1):gaps[0];x=(gap.a+gap.b)/2;}
+ cmPoints({...gridDraft,points:[...gridDraft.points,{x,y}]});
+ saveGridUndo();gridDraft.points.push({x,y});invalidate();drawGrid();
 }
+function axisCm(p,key,v){return Math.round(mapAxis(v,key==="x"?.18:.12,key==="x"?.64:.76,key==="x"?p.width:p.length,key==="x"?p.columns:p.rows)*10)/10;}
+function inverseAxis(p,key,cm){
+ const start=key==="x"?.18:.12,span=key==="x"?.64:.76,total=key==="x"?p.width:p.length,n=key==="x"?p.columns:p.rows;
+ if(n<2)return start+span*cm/total;
+ const a=axisPositions(total,n);let i=a.findIndex((v,j)=>j>0&&cm<=v)-1;if(i<0)i=n-2;
+ if(a[i+1]===a[i])throw Error("Слишком много осей для заданного размера.");
+ return start+span*(i+(cm-a[i])/(a[i+1]-a[i]))/(n-1);
+}
+function refreshAxisControls(){
+ if(!gridDraft)return;const key=$("axis-direction").value==="y"?"y":"x",sel=$("axis-old"),old=sel.value;
+ sel.replaceChildren();const values=gridAxes(gridDraft,key).slice(1,-1);
+ for(const v of values){const opt=document.createElement("option");opt.value=String(v);opt.textContent=formatAmount.format(axisCm(gridDraft,key,v))+" см";sel.appendChild(opt);}
+ sel.value=values.some(v=>String(v)===old)?old:values.length?String(values[0]):"";$("axis-move").disabled=!values.length;
+}
+function moveAxis(key,from,toCm){
+ if(!gridDraft||!["x","y"].includes(key)||!Number.isFinite(from)||!Number.isFinite(toCm))throw Error("Укажи ось и новую отметку.");
+ const axes=gridAxes(gridDraft,key),i=axes.findIndex(v=>nearAxis(v,from));
+ if(i<=0||i>=axes.length-1)throw Error("Крайние оси фиксированы.");
+ if(toCm<=axisCm(gridDraft,key,axes[i-1])||toCm>=axisCm(gridDraft,key,axes[i+1]))throw Error("Новая отметка должна быть между соседними осями.");
+ const target=inverseAxis(gridDraft,key,toCm),points=gridDraft.points.map(p=>nearAxis(p[key],from)?{...p,[key]:target}:{...p});
+ cmPoints({...gridDraft,points});const marks=(gridDraft.diagonals||[]).slice(),pairs=(gridDraft.diagonalPairs||[]).map(a=>a.slice());
+ saveGridUndo();gridDraft.points=points;gridDraft.diagonals=marks;gridDraft.diagonalPairs=pairs;invalidate();drawGrid();notice("Ось и все её сваи перемещены. Перепроверь размеры и диагонали.");
+}
+$("axis-direction").addEventListener("change",refreshAxisControls);
+$("axis-move").addEventListener("click",()=>{try{const v=$("axis-new").value.trim().replace(",",".");if(!/^\d+(?:\.\d)?$/.test(v))throw Error("Укажи отметку в см, до одного знака после запятой.");moveAxis($("axis-direction").value==="y"?"y":"x",Number($("axis-old").value),Number(v));}catch(e){error(e.message)}});
 function drawGrid(){
  if(!gridDraft)return;
  const p=gridDraft,svg=$("grid-svg"),x=v=>v*680,y=v=>v*820;
@@ -170,13 +208,16 @@ function drawGrid(){
  $("grid-finish").disabled=diff!==0;$("grid-undo").disabled=!gridUndo.length;
  svg.replaceChildren();svgEl(svg,"rect",{x:0,y:0,width:680,height:820,fill:"#fff"});
  svgEl(svg,"rect",{x:x(.18),y:y(.12),width:x(.64),height:y(.76),fill:"none",stroke:"#9fb7c3","stroke-dasharray":"6 4"});
- for(let i=0;i<p.rows;i++){const yy=y(p.rows===1?.5:.12+.76*i/(p.rows-1));svgEl(svg,"line",{x1:x(.18),x2:x(.82),y1:yy,y2:yy,stroke:"#c3a04b","stroke-dasharray":"14 5 2 5"});svgEl(svg,"text",{x:14,y:yy+5,"font-size":15,fill:"#526c7b"},i+1);}
- for(let j=0;j<p.columns;j++){const xx=x(p.columns===1?.5:.18+.64*j/(p.columns-1));svgEl(svg,"line",{x1:xx,x2:xx,y1:y(.12),y2:y(.88),stroke:"#c3a04b","stroke-dasharray":"14 5 2 5"});}
+ const xs=gridAxes(p,"x"),ys=gridAxes(p,"y");
+ for(let i=0;i<ys.length;i++){const yy=y(ys[i]);svgEl(svg,"line",{x1:x(.18),x2:x(.82),y1:yy,y2:yy,stroke:"#c3a04b","stroke-dasharray":"14 5 2 5"});svgEl(svg,"text",{x:14,y:yy+5,"font-size":15,fill:"#526c7b"},i+1);}
+ for(const v of xs){const xx=x(v);svgEl(svg,"line",{x1:xx,x2:xx,y1:y(.12),y2:y(.88),stroke:"#c3a04b","stroke-dasharray":"14 5 2 5"});}
+ for(const q of p.points){q.row=ys.findIndex(v=>nearAxis(v,q.y))+1;q.col=xs.findIndex(v=>nearAxis(v,q.x))+1;}
+ refreshAxisControls();
  for(const q of p.points)svgEl(svg,"rect",{class:"pile",x:x(q.x)-7,y:y(q.y)-7,width:14,height:14,fill:"#fff",stroke:"#248b8b","stroke-width":2});
  svgEl(svg,"text",{x:340,y:35,"text-anchor":"middle","font-size":18,fill:"#242286"},"ПРЕДВАРИТЕЛЬНЫЙ ЭСКИЗ · БЕЗ МАСШТАБА");
  svgEl(svg,"text",{x:340,y:798,"text-anchor":"middle","font-size":14,fill:"#555"},"Точные расстояния требуют отдельной проверки.");
 }
-function startGrid(o,requested=null){
+function startGrid(o,requested=null){$("grid-placement").value="snap";
  const base=baseGrid($("length").value,$("width").value,o.count,requested);
  gridDraft={...base,kind:"grid-edit",source:"grid",id:o.id,unit:o.unit,date:o.arrival.replace("T"," "),comment:$("field-comment").value.trim()};
  gridUndo=[];invalidate();drawGrid();
@@ -273,82 +314,19 @@ function showTechnical(p){
  renderTechnical(p);
 }
 function renderTechnical(p){
- const coords=cmPoints(p),metric=Boolean(coords),pts=coords||p.points.map(q=>({x:q.x*500,y:q.y*700}));
- const svg=$("field-svg");
- svg.replaceChildren();
+ const coords=cmPoints(p),metric=Boolean(coords);
  $("field-empty").hidden=true;$("field-plan").hidden=false;
  $("field-date").textContent=p.date;
  $("field-size").textContent=(p.length!=null?formatAmount.format(p.length/100)+" м":"Длина не задана")+" × "+(p.width!=null?formatAmount.format(p.width/100)+" м":"ширина не задана");
  $("field-count").textContent=p.points.length+" шт.";
- $("field-grid").textContent=metric?"Фиксированные габариты по осям: размеры в см. Расстановка свай предварительная, требует проверки":"По фотографии / эскизу · без масштаба · длины между точками не определены";
- const xx=metric?[...new Set([0,p.width,...pts.map(q=>q.x)])].sort((a,b)=>a-b):[...new Set(pts.map(q=>q.x))].sort((a,b)=>a-b);
- const yy=metric?[...new Set([0,p.length,...pts.map(q=>q.y)])].sort((a,b)=>a-b):[...new Set(pts.map(q=>q.y))].sort((a,b)=>a-b);
- const minX=metric?0:xx[0],maxX=metric?p.width:xx.at(-1),minY=metric?0:yy[0],maxY=metric?p.length:yy.at(-1);
- const dw=Math.max(1,maxX-minX),dh=Math.max(1,maxY-minY);
- const gaps=a=>a.slice(1).map((v,i)=>v-a[i]).filter(v=>v>0);
- // Keep the drawing within a bounded canvas even for nearly coincident axes.
- const minGap=Math.min(...gaps(xx),...gaps(yy),Math.max(dw,dh));
- const scale=Math.min(590/dw,1100/dh);
- const left=205,top=145,w=dw*scale,h=dh*scale,W=Math.max(850,left+w+85),H=top+h+235;
- technicalWidth=W;
- const x=v=>left+(v-minX)*scale,y=v=>top+(v-minY)*scale;
- svg.setAttribute("viewBox","0 0 "+W+" "+H);
- const add=(tag,attrs,label,parent=svg)=>svgEl(parent,tag,attrs,label);
- add("rect",{x:0,y:0,width:W,height:H,fill:"#fff"});
- const defs=add("defs",{}),arrow=add("marker",{id:"tech-arrow",markerWidth:6,markerHeight:6,refX:5.5,refY:3,orient:"auto-start-reverse"},undefined,defs);
- add("path",{d:"M0 0 L6 3 L0 6 Z",fill:"#222"},undefined,arrow);
- const line=(a,b,c,d,attrs={})=>add("line",{x1:a,y1:b,x2:c,y2:d,stroke:"#222","stroke-width":1.35,...attrs});
- const txt=(a,b,label,attrs={})=>add("text",{x:a,y:b,"text-anchor":"middle","font-size":15,fill:"#222",...attrs},label);
- const arrows={"marker-start":"url(#tech-arrow)","marker-end":"url(#tech-arrow)"};
- const axis={stroke:"#c3a04b","stroke-width":1.2,"stroke-dasharray":"14 5 2 5"};
- txt(W/2,24,"СВАЙНОЕ ПОЛЕ · ПРЕДВАРИТЕЛЬНЫЙ ЧЕРТЁЖ",{"font-size":19,fill:"#242286"});
- if(metric){
-  const labelSize=17;
-  for(const v of xx){line(x(v),top,x(v),top+h,axis);line(x(v),top-4,x(v),top-70);}
-  let previousLabel=-Infinity;
-  for(const v of yy){line(left,y(v),left+w,y(v),axis);line(left-115,y(v),left-5,y(v));add("circle",{cx:left-115,cy:y(v),r:2,fill:"#222"});if(y(v)-previousLabel>=24){txt(left-126,y(v)+5,fmtCm(v),{"font-size":labelSize,"text-anchor":"end"});previousLabel=y(v);}}
-  for(let i=1;i<xx.length;i++){const a=xx[i-1],b=xx[i];if((b-a)*scale>=55){line(x(a),top-39,x(b),top-39,arrows);txt((x(a)+x(b))/2,top-49,fmtCm(b-a),{"font-size":labelSize});}}
-  line(left,top-78,left+w,top-78,arrows);txt(left+w/2,top-89,fmtCm(p.width),{"font-size":19,class:"total-width"});
-  line(left-115,top,left-115,top+h);
-  for(let i=1;i<yy.length;i++){const a=yy[i-1],b=yy[i],my=(y(a)+y(b))/2;if((b-a)*scale>=44){line(left-48,y(a),left-48,y(b),arrows);txt(left-61,my,fmtCm(b-a),{"font-size":labelSize,transform:"rotate(-90 "+(left-61)+" "+my+")"});}}
-  line(left-180,top,left-180,top+h,arrows);txt(left-192,top+h/2,fmtCm(p.length),{"font-size":19,class:"total-length",transform:"rotate(-90 "+(left-192)+" "+(top+h/2)+")"});
-  
- }else{
-  for(const v of xx)line(x(v),top,x(v),top+h,axis);
-  for(const v of yy)line(left,y(v),left+w,y(v),axis);
-  txt(W/2,top-40,"БЕЗ МАСШТАБА · РАЗМЕРЫ НЕ ОПРЕДЕЛЕНЫ",{"font-size":16});
- }
- // Full reference rectangle is not an outline of the foundation; no piles
- // are created at empty intersections.
- add("rect",{class:"reference-contour",x:left,y:top,width:w,height:h,fill:"none",stroke:"#222","stroke-width":1.3,"stroke-dasharray":"8 4"});
- if(metric){
-  for(const v of xx)line(x(v),top+h,x(v),top+h+63,{stroke:"#555"});
-  for(let i=1;i<xx.length;i++){const a=xx[i-1],b=xx[i];if((b-a)*scale>=55){line(x(a),top+h+35,x(b),top+h+35,arrows);txt((x(a)+x(b))/2,top+h+27,fmtCm(b-a),{"font-size":17});}}
-  line(left,top+h+63,left+w,top+h+63,arrows);txt(left+w/2,top+h+55,fmtCm(p.width),{"font-size":18,class:"total-width"});
-  txt(left+w/2,top+h+90,"Габаритный контур · пустые пересечения без свай",{"font-size":13,fill:"#555"});
- }
- const chosen=p.diagonals||[],labels=[];
- for(const [i,j] of p.diagonalPairs||[]){const a=pts[chosen[i]],b=pts[chosen[j]],ax=x(a.x),ay=y(a.y),bx=x(b.x),by=y(b.y),mx=(ax+bx)/2,my=(ay+by)/2;
-  line(ax,ay,bx,by,{class:"selected-diagonal",stroke:"#242286","stroke-width":1.6,...arrows});
-  const value=metric?fmtCm(Math.hypot(b.x-a.x,b.y-a.y))+" см":"размер не определён";
-  const tag=(i+1)+"–"+(j+1);
-  labels.push(tag+": "+(metric?"≈ "+value:value));
-  txt(mx,my-9,tag+(metric?" · ≈ "+value:""),{fill:"#242286","font-size":15,stroke:"#fff","stroke-width":3,"paint-order":"stroke"});
- }
- const mark=12;
- for(let i=0;i<pts.length;i++){const q=pts[i],px=x(q.x),py=y(q.y);add("rect",{class:"pile",x:px-mark/2,y:py-mark/2,width:mark,height:mark,fill:"#fff",stroke:"#248b8b","stroke-width":2.4,"data-index":i});const n=chosen.indexOf(i);if(n>=0){add("circle",{cx:px+12,cy:py-12,r:10,fill:"#242286"});txt(px+12,py-8,n+1,{fill:"#fff","font-size":12});}add("circle",{cx:px,cy:py,r:12,fill:"transparent","data-index":i});}
- const stampY=H-78,split=262;
- add("rect",{x:22,y:stampY,width:W-44,height:59,fill:"none",stroke:"#242286","stroke-width":1.4});
- for(const a of [130,199,split])line(a,stampY,a,stampY+59,{stroke:"#242286"});
- for(const a of [stampY+19,stampY+39])line(22,a,split,a,{stroke:"#242286"});
- txt(76,stampY+53,"№ докум.",{"font-size":12});txt(164,stampY+53,"Подп.",{"font-size":12});txt(231,stampY+53,"Дата",{"font-size":12});
- txt((split+W-22)/2,stampY+25,"Заказ №"+p.id+" · "+p.unit+"-я установка · "+p.count+" шт.",{"font-size":15,fill:"#242286"});
- txt((split+W-22)/2,stampY+45,"ТЕСТ · НЕ ДЛЯ МОНТАЖА",{"font-size":12,fill:"#555"});
+ $("field-grid").textContent=metric?"Фиксированные габариты по осям: размеры в см. Расстановка предварительная":"По фотографии / эскизу · без масштаба";
+ const result=window.MityaDrawing.draw($("field-svg"),p,coords),{labels,points:pts,xx,yy}=result,chosen=p.diagonals||[];
+ technicalWidth=result.width;
  $("diag-list").textContent=(labels.length?labels.join("\n")+"\n":"")+"Диагоналей: "+labels.length+(chosen.length%2?" · выбери точку "+(chosen.length+1):" · можно завершить или добавить новую пару");
  $("diag-undo").disabled=!chosen.length;$("diag-clear").disabled=!chosen.length;$("diag-add-pair").disabled=chosen.length<2;$("diag-remove-pair").disabled=!p.diagonalPairs?.length;
  $("diag-mode").setAttribute("aria-pressed",String(diagMode));$("diag-mode").textContent=diagMode?"Завершить выбор диагоналей":"Разметить диагонали";
  $("final-drawing").className=diagMode?"drawing diag-active":"drawing";
- diagram={points:pts,metric};renderDimensionTables(metric?xx:[],metric?yy:[]);applyTechZoom();$("view-diag").setAttribute("aria-pressed",String(diagMode));
+ diagram={points:pts,metric};renderDimensionTables(xx,yy);applyTechZoom();$("view-diag").setAttribute("aria-pressed",String(diagMode));
 }
 
 function renderDimensionTables(xx,yy){
