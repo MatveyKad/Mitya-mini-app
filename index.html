@@ -15,7 +15,7 @@
 .field-size{font-size:18px!important;line-height:1.3}.field-grid{font-size:13px;color:#526c7b}.drawing{border:1px solid #d9e6ee;border-radius:12px;background:white;padding:6px;margin-top:12px;overflow:hidden}.drawing svg{width:100%;height:auto;display:block}.drawing svg text{font-size:12px;fill:#173c52;font-family:system-ui,sans-serif}
 
 .drawing{padding:0;overflow:auto;max-height:75vh}.drawing svg{width:100%;min-width:420px;height:auto;display:block}.drawing svg text{font-family:Arial,sans-serif;font-size:inherit;fill:#222}.drawing svg .pile{stroke:#248b8b}.field-grid{margin-bottom:8px}.drawing-hint{font-size:12px;color:#526c7b;margin:7px 0 0}
-</style>
+#field-select{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #b7cbd7;border-radius:10px;background:#fff;color:#173c52;font:inherit}#field-select-label{font-size:13px;color:#526c7b} </style>
 </head>
 <body>
 <main>
@@ -27,7 +27,7 @@
 <section id="field" hidden aria-labelledby="field-title">
 <article class="card"><h2 id="field-title" tabindex="-1">Свайное поле</h2>
 <div id="field-empty" class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small>Администратор добавляет учебные размеры сообщением в тестовой группе MAX.</small><button class="demo-toggle" type="button" id="field-example">Посмотреть учебный образец · 32 сваи</button></div>
-<div id="field-plan" hidden>
+<div id="field-plan" hidden><label for="field-select" id="field-select-label" hidden>Выберите дату объекта</label><select id="field-select" hidden aria-label="Дата объекта"></select>
 <div class="arrival"><span>Дата объекта · тест</span><strong id="field-date"></strong></div>
 <div class="pair"><div class="stat"><span>Длина × ширина</span><strong id="field-size" class="field-size"></strong></div><div class="stat"><span>Количество свай</span><strong id="field-count"></strong></div></div>
 <p class="field-grid" id="field-grid"></p><div class="drawing"><svg id="field-svg" viewBox="0 0 720 864" role="img" aria-label="Учебный размерный чертёж свайного поля"></svg></div><p class="drawing-hint">На узком экране чертёж можно прокручивать по горизонтали.</p>
@@ -62,7 +62,7 @@
 </article>
 <button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button>
 </section>
-<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.5</span></footer>
+<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.6</span></footer>
 </main>
 <script>
 "use strict";
@@ -193,11 +193,30 @@ function renderField(plan){
  add("text",{x:W-22,y:stampY-15,"font-size":11,"text-anchor":"end",fill:"#444"},"ТЕСТ · НЕ ДЛЯ МОНТАЖА");
 }
 document.getElementById("field-example").addEventListener("click",()=>renderField({date:"Учебный пример",length:1500,width:750,rows:8,columns:4,count:32}));
+function parseFieldList(raw){
+ if(typeof raw!=="string"||raw.length>512)return [];
+ if(raw.startsWith("pf1_")){const p=parseFieldPayload(raw);return p?[p]:[];}
+ if(!raw.startsWith("pf2_"))return [];
+ const entries=raw.slice(4).split("__");
+ if(entries.length>10)return [];
+ const plans=entries.map(e=>parseFieldPayload("pf1_"+e));
+ if(plans.some(p=>!p)||new Set(plans.map(p=>p.date)).size!==plans.length)return [];
+ return plans.sort((a,b)=>a.date.split(".").reverse().join("").localeCompare(b.date.split(".").reverse().join("")));
+}
+let loadedPlans=[];
+const fieldSelect=document.getElementById("field-select");
+fieldSelect.addEventListener("change",()=>{const p=loadedPlans[Number(fieldSelect.value)];if(p)renderField(p);});
 function readMaxField(){
- const data=window.WebApp?.initDataUnsafe;
- if(!data)return;
  // Only non-confidential demo geometry. This is not authentication.
- renderField(parseFieldPayload(data.start_param));
+ const plans=parseFieldList(window.WebApp?.initDataUnsafe?.start_param);
+ if(!plans.length)return;
+ loadedPlans=plans;
+ fieldSelect.replaceChildren();
+ plans.forEach((p,i)=>{const el=document.createElement("option");el.value=String(i);el.textContent=p.date+" · "+p.count+" свай";fieldSelect.appendChild(el);});
+ fieldSelect.hidden=plans.length<2;
+ document.getElementById("field-select-label").hidden=plans.length<2;
+ fieldSelect.value="0";
+ renderField(plans[0]);
 }
 readMaxField();
 const maxBridge=document.createElement("script");
