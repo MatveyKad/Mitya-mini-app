@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Митя | СвайСтройМастер</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#173c52;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:540px;margin:auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}header{text-align:center;margin:8px 0 24px}h1{font-size:clamp(20px,6vw,27px);letter-spacing:.02em;margin:0 0 8px}h2{font-size:22px;margin:0 0 20px}p{line-height:1.5}.sub{color:#526c7b;font-size:14px;margin:0}.status{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:20px;background:#dceaf3;color:#164c72;font-size:12px;font-weight:600}.menu{display:grid;gap:12px}button{font:inherit;cursor:pointer;border:0;width:100%;text-align:left;color:inherit;touch-action:manipulation}.tile{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e0e9ef;border-radius:18px;padding:21px 16px;box-shadow:0 3px 12px #173c5209;min-height:100px}.tile:hover{background:#f8fcff}.tile-icon{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:14px;background:#e8f4fb;color:#176e99;font-size:26px}.tile strong{display:block;font-size:19px;color:#176e99}.tile small{display:block;font-size:13px;color:#526c7b;margin-top:5px}.chevron{margin-left:auto;color:#718898;font-size:25px}.card{background:white;border:1px solid #e0e9ef;border-radius:18px;padding:20px;box-shadow:0 3px 12px #173c5209}.details{margin:0}.details div{padding:12px 0;border-bottom:1px solid #e6edf2}.details div:last-child{border:0}.details dt{color:#526c7b;font-size:13px;margin-bottom:5px}.details dd{margin:0;font-weight:600;font-size:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.stat{background:#edf5fa;padding:14px 12px;border-radius:12px}.stat span{display:block;color:#526c7b;font-size:12px}.stat strong{display:block;color:#176e99;font-size:25px;margin-top:8px}.price{margin-top:14px;padding:14px 0 0;border-top:1px solid #e6edf2}.price span{font-size:13px;color:#526c7b}.price strong{display:block;font-size:25px;margin-top:4px}.empty{text-align:center;border:1px dashed #9db9ca;border-radius:12px;padding:38px 12px;background:#f6fafc}.empty span{font-size:36px}.empty p{margin:12px 0 4px}.note{font-size:12px;color:#526c7b;line-height:1.5}.back,.primary{display:block;text-align:center;border-radius:12px;padding:15px;margin-top:14px;font-weight:600}.back{background:white;border:1px solid #c6dbe7;color:#176e99}.primary{background:#1676a5;color:white}button:focus-visible{outline:3px solid #176e99;outline-offset:3px}footer{text-align:center;color:#526c7b;font-size:12px;margin-top:28px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>СВАЙСТРОЙМАСТЕР</h1><p class="sub">2-я установка</p><span class="status">Тестовый режим</span></header>
+<section id="menu" aria-label="Главное меню"><div class="menu">
+<button class="tile" type="button" data-screen="field"><span class="tile-icon" aria-hidden="true">📐</span><span><strong>Свайное поле</strong><small>Просмотр схемы объекта</small></span><span class="chevron" aria-hidden="true">›</span></button>
+<button class="tile" type="button" data-screen="order"><span class="tile-icon" aria-hidden="true">📋</span><span><strong>Карточка заказа</strong><small>Информация о заказчике и объекте</small></span><span class="chevron" aria-hidden="true">›</span></button>
+</div></section>
+<section id="field" hidden aria-labelledby="field-title"><article class="card"><h2 id="field-title" tabindex="-1">Свайное поле</h2><div class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small>Здесь будет схема текущего заказа.</small></div><p class="note">Тестовый интерфейс. Инженерные схемы требуют проверки специалистом.</p></article><button class="primary" type="button" data-screen="order">Карточка заказа</button><button class="back" type="button" data-screen="menu">← Главное меню</button></section>
+<section id="order" hidden aria-labelledby="order-title"><article class="card"><h2 id="order-title" tabindex="-1">Карточка заказа</h2><dl class="details"><div><dt>Имя заказчика</dt><dd>Не указано</dd></div><div><dt>Номер телефона</dt><dd>Не указан</dd></div><div><dt>Адрес объекта</dt><dd>Не указан</dd></div><div><dt>Дата и время прибытия</dt><dd>Не указаны</dd></div></dl><div class="pair"><div class="stat"><span>Количество свай</span><strong>— шт.</strong></div><div class="stat"><span>Высота над землёй</span><strong>— см</strong></div></div><div class="price"><span>Стоимость заказа</span><strong>— ₽</strong></div><p class="note">Демонстрационная карточка. Автозаполнение и авторизация пока не подключены.</p></article><button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button></section>
+<footer>МИТЯ · Система управления · TEST</footer>
+</main>
+<script>
+"use strict";
+const screens=["menu","field","order"];
+function show(id){if(!screens.includes(id))return;for(const name of screens){document.getElementById(name).hidden=name!==id;}const active=document.getElementById(id);const target=active.querySelector("h2,button");if(target)target.focus({preventScroll:true});window.scrollTo(0,0);}
+document.querySelectorAll("[data-screen]").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
+</script>
+</body>
+</html>
