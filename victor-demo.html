@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Митя — кабинет Виктора, тест</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#173c52;font:16px system-ui,sans-serif}main{max-width:600px;margin:auto;padding:20px 16px 40px}h1{text-align:center;font-size:23px;margin-bottom:4px}header p{text-align:center;color:#526c7b}h2{font-size:20px}section{background:white;border:1px solid #dce7ee;border-radius:16px;padding:18px;margin:12px 0}button,input,textarea,select{font:inherit}button{cursor:pointer;padding:13px;border-radius:10px;border:1px solid #c6dbe7;background:white;color:#176e99;font-weight:600;width:100%;margin:5px 0}button.primary{background:#176e99;color:white;border-color:#176e99}button:disabled{opacity:.5;cursor:default}label{display:block;font-size:14px;color:#526c7b;margin-top:10px}input,textarea,select{display:block;width:100%;border:1px solid #b7cbd7;border-radius:9px;padding:10px;background:white;color:#173c52;margin:5px 0}textarea{min-height:165px;resize:vertical}small,p.note{font-size:13px;color:#526c7b;line-height:1.5}.warning{border-left:3px solid #a87929;padding:8px 12px;background:#fff;color:#705019;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.unit{min-height:70px;font-size:18px}.selected{font-weight:700;background:#e1eff6;padding:12px;border-radius:10px}.drawing{overflow:auto;max-height:75vh}.drawing svg{display:block;width:100%;min-width:420px;height:auto}.drawing svg text{font-family:Arial,sans-serif}#notice{white-space:pre-wrap;color:#176e99;font-weight:600}#error{color:#a32828}dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}dt{color:#526c7b;font-size:13px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}[hidden]{display:none!important}footer{text-align:center;font-size:12px;color:#526c7b}</style></head><body><main>
+<header><h1>СВАЙСТРОЙМАСТЕР</h1><p>Кабинет Виктора · учебный макет</p></header><p class="warning">Только вымышленные данные. Этот публичный макет не подключён к рабочим группам, не сохраняет данные после закрытия и не отправляет заказы.</p>
+<section id="units"><h2>Выберите установку</h2><div class="grid"><button class="unit" data-unit="1">1-я установка</button><button class="unit" data-unit="2">2-я установка</button><button class="unit" data-unit="3">3-я установка</button><button class="unit" data-unit="4">4-я установка</button></div></section>
+<section id="workspace" hidden><div class="selected" id="unit-title"></div><button id="back">← Все установки</button><h2>Заказы</h2><label for="orders">Выбранный заказ</label><select id="orders"></select><button id="new">+ Создать заказ</button><button id="edit">Изменить заказ</button><button id="field">Свайное поле</button><button id="schedule" disabled>Расписание объектов на вахту · позже</button><div id="summary"></div></section>
+<section id="editor" hidden><h2>Карточка заказа</h2><p class="note">Можно заполнить поля или вставить одно сообщение — семь строк по порядку. Только учебные сведения.</p><textarea id="raw" placeholder="Имя&#10;Телефон&#10;Адрес&#10;Дата и время&#10;Количество свай&#10;Высота, см&#10;Стоимость, ₽"></textarea><button id="sample">Вставить учебный пример</button><button id="parse">Распределить по полям</button><form id="order-form">
+<label>Имя заказчика<input id="client" required maxlength="100"></label><label>Телефон<input id="phone" required maxlength="25" inputmode="tel"></label><label>Адрес объекта<input id="address" required maxlength="200"></label><label>Дата и время<input id="arrival" required type="datetime-local"></label><div class="grid"><label>Количество свай<input id="count" type="number" min="1" max="400" step="1" required></label><label>Высота над землёй, см<input id="height" type="number" min="0" max="10000" step="0.01" required></label></div><label>Стоимость заказа, ₽<input id="price" type="number" min="0" max="1000000000" step="0.01" required></label><label>Геолокация (учебная ссылка или координаты)<input id="geo" maxlength="2048"></label><button class="primary" type="submit">Сохранить черновик заказа</button></form></section>
+<section id="geometry" hidden><h2>Свайное поле</h2><p id="quantity"></p><div class="grid"><label>Длина, м<input id="length" inputmode="decimal"></label><label>Ширина, м<input id="width" inputmode="decimal"></label></div><button id="build" class="primary">Построить чертёж</button><div id="field-empty" hidden></div><div id="field-plan" hidden><div class="grid"><p id="field-date"></p><p id="field-size"></p></div><strong id="field-count"></strong><p id="field-grid"></p><div class="drawing"><svg id="field-svg" role="img" aria-label="Учебный чертёж"></svg></div><p class="note">Геометрический эскиз, несущая способность не рассчитана. Не для монтажа без проверки специалистом.</p><button id="confirm" class="primary">✓ Подтвердить (тест)</button><label>Что исправить?<textarea id="feedback" placeholder="Например: неправильная длина" style="min-height:65px"></textarea></label><button id="correct">Уточнить исправление</button></div></section>
+<p id="error" role="alert"></p><p id="notice" aria-live="polite"></p><footer>МИТЯ · Кабинет Виктора · демо 0.1</footer></main><script>
+"use strict";
+const $=id=>document.getElementById(id),formatAmount=new Intl.NumberFormat("ru-RU");
+const state=new Map([1,2,3,4].map(n=>[n,[]]));let unit=0,selected=null,editing=null,nextId=1,preview=null;
+const fields=["client","phone","address","arrival","count","height","price","geo"];
+const error=s=>{$("error").textContent=s;$("notice").textContent=""},notice=s=>{$("error").textContent="";$("notice").textContent=s};
+function current(){return state.get(unit)?.find(o=>o.id===selected)||null}
+function panel(id){for(const n of ["editor","geometry"])$(n).hidden=n!==id;preview=null;$("field-plan").hidden=true;}
+function refresh(){const list=state.get(unit)||[];$("orders").replaceChildren();for(const o of list){const opt=document.createElement("option");opt.value=String(o.id);opt.textContent="№"+o.id+" · "+o.arrival.replace("T"," ")+" · "+o.count+" свай";$("orders").appendChild(opt)}if(!current())selected=list[0]?.id??null;$("orders").value=String(selected??"");const o=current();$("edit").disabled=$("field").disabled=!o;$("summary").textContent=o?"Заказ №"+o.id+" · "+o.count+" свай · "+(o.confirmed?"учебно подтверждён":o.plan?"схема готова":"черновик"):"Заказов пока нет";}
+function choose(n){if(!state.has(n))return;unit=n;selected=null;editing=null;$("units").hidden=true;$("workspace").hidden=false;$("unit-title").textContent=n+"-я установка";panel("");refresh();notice("");}
+document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>choose(Number(b.dataset.unit))));
+$("back").addEventListener("click",()=>{unit=0;selected=null;editing=null;panel("");$("units").hidden=false;$("workspace").hidden=true;notice("");});
+$("orders").addEventListener("change",()=>{selected=Number($("orders").value);panel("");refresh();notice("");});
+function openEditor(o){editing=o?.id??null;for(const f of fields)$(f).value=o?.[f]??"";$("raw").value="";panel("editor");notice("");}
+$("new").addEventListener("click",()=>openEditor(null));$("edit").addEventListener("click",()=>{if(current())openEditor(current())});
+function localDate(offset){const d=new Date(Date.now()+3*3600000);d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)}
+function parseArrival(v){v=v.trim().toLowerCase();const m=v.match(/^(сегодня|завтра|послезавтра|\d{1,2}\.\d{1,2}(?:\.\d{4})?)\s*(?:на\s+|в\s+)?(\d{1,2}):(\d{2})$/);if(!m)return "";const relative={сегодня:0,завтра:1,послезавтра:2};let day;if(m[1] in relative)day=localDate(relative[m[1]]);else{const [d,mo,y=localDate(0).slice(0,4)]=m[1].split(".");day=y+"-"+mo.padStart(2,"0")+"-"+d.padStart(2,"0")}const time=m[2].padStart(2,"0")+":"+m[3];const dt=new Date(day+"T"+time+"Z");return !Number.isNaN(dt.getTime())&&dt.toISOString().slice(0,16)===day+"T"+time?day+"T"+time:"";}
+function parseText(raw){const lines=raw.trim().split(/\n|;/).map(v=>v.trim()).filter(Boolean);if(lines.length!==7)throw Error("Укажи семь строк или заполни поля вручную.");const clean=lines.map((v,i)=>v.replace(/^(?:заказчик|имя заказчика|телефон|адрес|дата и время|количество свай|высота над земл[её]й|стоимость заказа)\s*:\s*/i,""));const arrival=parseArrival(clean[3]);if(!arrival)throw Error("Уточни дату и время, например завтра 09:00.");const nums=clean.slice(4).map((v,i)=>v.replace(/\s/g,"").replace(/(?:шт\.?|свай|сваи|см|руб\.?|₽)$/i,"").replace(",","."));return {client:clean[0],phone:clean[1],address:clean[2],arrival,count:nums[0],height:nums[1],price:nums[2]}}
+$("sample").addEventListener("click",()=>{$("raw").value="Учебный заказчик\n+7 (000) 000-00-00\nУчебный адрес\nзавтра 09:00\n32 сваи\n40 см\n120 000 ₽";});
+$("parse").addEventListener("click",()=>{try{const o=parseText($("raw").value);for(const [k,v] of Object.entries(o))$(k).value=v;notice("Проверь распределённые поля и сохрани черновик.");}catch(e){error(e.message)}});
+$("order-form").addEventListener("submit",e=>{e.preventDefault();if(!state.has(unit))return;const o=Object.fromEntries(fields.map(f=>[f,$(f).value.trim()]));for(const f of ["count","height","price"])o[f]=Number(o[f]);if(!o.client||!o.phone||!o.address||!o.arrival||!Number.isInteger(o.count)||o.count<1||o.count>400||!Number.isFinite(o.height)||!Number.isFinite(o.price)||o.height<0||o.price<0){error("Проверь обязательные поля.");return}const list=state.get(unit),old=list.find(x=>x.id===editing);o.id=old?.id??nextId++;o.unit=unit;o.plan=old?.count===o.count?old.plan:null;o.confirmed=false;if(old)list[list.indexOf(old)]=o;else list.push(o);selected=o.id;panel("");refresh();notice("Черновик №"+o.id+" сохранён для "+unit+"-й установки. Открой свайное поле.");});
+function layoutDemo(length,width,count){const cm=v=>{if(!/^\d{1,4}(?:[.,]\d{1,2})?$/.test(v.trim()))throw Error("Укажи размеры в метрах.");return Math.round(Number(v.replace(",","."))*100)};const l=cm(length),w=cm(width);if(w<1||l<w||l>100000||count<4)throw Error("Проверь размеры и количество свай. Длина должна быть не меньше ширины.");let best=null;for(let rows=2;rows<=40;rows++){const columns=count/rows;if(!Number.isInteger(columns)||columns<2||columns>40||l<rows-1||w<columns-1)continue;const a=l/(rows-1),b=w/(columns-1),score=Math.max(a,b)/Math.min(a,b);if(!best||score<best.score||(score===best.score&&rows>best.rows))best={rows,columns,score}}if(!best)throw Error("Прямоугольная сетка не подходит. Требуется уточнение схемы специалистом.");return {length:l,width:w,count,rows:best.rows,columns:best.columns};}
+$("field").addEventListener("click",()=>{const o=current();if(!o)return;panel("geometry");$("quantity").textContent=o.count+" свай · из заказа №"+o.id+" · "+unit+"-я установка";$("length").value=o.plan?String(o.plan.length/100):"";$("width").value=o.plan?String(o.plan.width/100):"";notice("");});
+function axisPositions(total,n){
+ const step=Math.floor(total/(n-1));
+ return Array.from({length:n},(_,i)=>i===n-1?total:i*step);
+}
+function renderField(plan){
+ if(!plan)return;
+ document.getElementById("field-empty").hidden=true;
+ document.getElementById("field-plan").hidden=false;
+ document.getElementById("field-date").textContent=plan.date;
+ const metres=v=>formatAmount.format(v/100)+" м";
+ document.getElementById("field-size").textContent=metres(plan.length)+" × "+metres(plan.width);
+ document.getElementById("field-count").textContent=plan.count+" шт.";
+ document.getElementById("field-grid").textContent="Сетка: "+plan.rows+" × "+plan.columns+" · размеры в см, по осям свай";
+ const svg=document.getElementById("field-svg"),ns="http://www.w3.org/2000/svg";
+ svg.replaceChildren();
+ const add=(tag,attrs,label,parent=svg)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(label!==undefined)el.textContent=label;parent.appendChild(el);return el;};
+ const xcm=axisPositions(plan.width,plan.columns),ycm=axisPositions(plan.length,plan.rows);
+ const steps=a=>a.slice(1).map((v,i)=>v-a[i]);
+ const minStep=Math.min(...steps(xcm),...steps(ycm));
+ const scale=Math.min(Math.max(.39,74/minStep),6000/Math.max(plan.length,plan.width));
+ const left=270,top=145,w=plan.width*scale,h=plan.length*scale,W=Math.max(720,left+w+155),H=top+h+134;
+ const x=v=>left+v*scale,y=v=>top+h-v*scale;
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ add("rect",{x:0,y:0,width:W,height:H,fill:"#fff"});
+ const defs=add("defs",{}),marker=add("marker",{id:"pile-arrow",markerWidth:6,markerHeight:6,refX:5.5,refY:3,orient:"auto-start-reverse"},undefined,defs);
+ add("path",{d:"M0 0 L6 3 L0 6 Z",fill:"#222"},undefined,marker);
+ const arrow={"marker-start":"url(#pile-arrow)","marker-end":"url(#pile-arrow)"};
+ const line=(x1,y1,x2,y2,extra={})=>add("line",{x1,y1,x2,y2,stroke:"#222","stroke-width":1.05,...extra});
+ const txt=(px,py,label,size=18,angle=0,anchor="middle")=>add("text",{x:px,y:py,"font-size":size,"font-style":"italic","text-anchor":anchor,transform:"rotate("+angle+" "+px+" "+py+")"},label);
+ const axis={stroke:"#c3a04b","stroke-width":1.2,"stroke-dasharray":"14 5 2 5"};
+ const labelSize=Math.max(5,Math.min(18,minStep*scale*.30));
+ for(const v of xcm){line(x(v),top,x(v),y(0),axis);line(x(v),top-6,x(v),top-45);}
+ for(const v of ycm){line(left,y(v),x(plan.width),y(v),axis);line(left-104,y(v),left-6,y(v));add("circle",{cx:left-104,cy:y(v),r:2,fill:"#222"});txt(left-121,y(v)+5,v,labelSize,0,"end");}
+ for(let i=1;i<xcm.length;i++){const a=xcm[i-1],b=xcm[i];line(x(a),top-39,x(b),top-39,arrow);txt((x(a)+x(b))/2,top-50,b-a,labelSize);}
+ for(const v of [0,plan.width])line(x(v),top-48,x(v),top-90);
+ line(left,top-78,x(plan.width),top-78,arrow);txt(left+w/2,top-90,plan.width,21);
+ line(left-104,top,left-104,y(0));
+ for(let i=1;i<ycm.length;i++){const a=ycm[i-1],b=ycm[i];line(left-45,y(a),left-45,y(b),arrow);txt(left-58,(y(a)+y(b))/2,b-a,labelSize,-90);}
+ const mark=Math.min(6,Math.max(1,minStep*scale*.25));
+ for(const a of xcm)for(const b of ycm)add("rect",{class:"pile",x:x(a)-mark/2,y:y(b)-mark/2,width:mark,height:mark,fill:"#fff",stroke:"#248b8b","stroke-width":Math.min(2,mark*.45)});
+ // Diagonal passes through the exact corner pile centres, not the symbol edges.
+ line(left,top,left+w,top+h,arrow);
+ const angle=Math.atan2(h,w),norm=Math.hypot(w,h);
+ const diagonal=(Math.round(Math.hypot(plan.length,plan.width)*10)/10).toFixed(1).replace(".",",");
+ txt(left+w/2+h/norm*15,top+h/2-w/norm*15,diagonal,20,angle*180/Math.PI);
+ const stampY=H-78,stampX=22,stampEnd=W-22,split=262,stampColor="#242286";
+ add("rect",{x:stampX,y:stampY,width:stampEnd-stampX,height:59,stroke:stampColor,"stroke-width":1.4,fill:"none"});
+ for(const xx of [130,199,split])line(xx,stampY,xx,stampY+59,{stroke:stampColor});
+ for(const yy of [stampY+19,stampY+39])line(stampX,yy,split,yy,{stroke:stampColor});
+ txt(76,stampY+53,"№ докум.",12);txt(164,stampY+53,"Подп.",12);txt(231,stampY+53,"Дата",12);
+ txt((split+stampEnd)/2,stampY+37,"Тестовый объект, "+plan.count+" шт.",Math.min(24,(stampEnd-split)/13));
+ add("text",{x:stampX,y:stampY-15,"font-size":12,fill:"#444"},"Размеры в см, по осям свай");
+ add("text",{x:W-22,y:stampY-15,"font-size":11,"text-anchor":"end",fill:"#444"},"ТЕСТ · НЕ ДЛЯ МОНТАЖА");
+}
+
+$("build").addEventListener("click",()=>{const o=current();if(!o)return;preview=null;$("field-plan").hidden=true;try{const p=layoutDemo($("length").value,$("width").value,o.count);preview={...p,id:o.id,unit,date:o.arrival.replace("T"," ")};renderField(preview);notice("Проверь чертёж перед подтверждением.");}catch(e){error(e.message)}});
+for(const id of ["length","width"])$(id).addEventListener("input",()=>{preview=null;$("field-plan").hidden=true;});
+$("confirm").addEventListener("click",()=>{const o=current();if(!o||!preview||preview.id!==o.id||preview.unit!==unit||preview.count!==o.count){error("Сначала построй схему текущего заказа.");return}o.plan={...preview};o.confirmed=true;refresh();notice("Тест: заказ №"+o.id+" подтверждён для "+unit+"-й установки. В MAX ничего не отправлено.");});
+$("correct").addEventListener("click",()=>{const v=$("feedback").value.trim();if(!v){error("Укажи, что не так.");return}preview=null;$("field-plan").hidden=true;notice("Уточни правильную длину и ширину в полях выше. Если неверно количество свай, открой «Изменить заказ». Для другой геометрии нужна проверка специалиста. ИИ-диалог ещё не подключён.");});
+</script></body></html>
