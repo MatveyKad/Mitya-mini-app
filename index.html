@@ -11,6 +11,8 @@
 .order-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.order-head h2{margin:0;font-size:21px}.order-tag{font-size:11px;font-weight:700;background:#e8f4fb;color:#176e99;padding:6px 9px;border-radius:9px;white-space:nowrap}.arrival{padding:13px 14px;border-radius:12px;background:#e9f4fa;margin-bottom:8px;border-left:3px solid #1676a5}.arrival span{display:block;font-size:12px;color:#526c7b}.arrival strong{display:block;font-size:20px;margin-top:4px;color:#164c72}.details div{padding:10px 0}.details dd{font-size:16px;overflow-wrap:anywhere}.stat strong{font-variant-numeric:tabular-nums}.price{display:flex;align-items:center;justify-content:space-between;gap:12px}.price strong{font-size:23px;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.demo-toggle{background:transparent;color:#176e99;font-size:13px;text-align:center;padding:10px 4px;border:1px solid #dce8ef;border-radius:10px;margin-top:12px}.note{margin-bottom:0}.revision{display:block;margin-top:4px} @media(max-width:350px){.card{padding:15px}.stat strong{font-size:21px}.price strong{font-size:20px}.order-head h2{font-size:18px}}
 
 .geo-status{margin:6px 0;font-size:14px;color:#526c7b;font-weight:500}.geo-link{display:block;margin:9px 0 4px;padding:12px;border-radius:10px;background:#e9f4fa;color:#176e99;text-align:center;text-decoration:none;font-size:14px;font-weight:700}.geo-edit,.geo-save{display:block;text-align:center;padding:11px 8px;border-radius:10px;margin-top:8px;font-size:14px;font-weight:600}.geo-edit{background:#fff;color:#176e99;border:1px solid #c6dbe7}.geo-save{background:#1676a5;color:white}.geo-block form{margin-top:12px}.geo-block label{display:block;font-size:13px;color:#526c7b;font-weight:500;line-height:1.4}.geo-block input{width:100%;min-width:0;padding:12px 10px;border:1px solid #b7cbd7;border-radius:10px;margin-top:6px;font:inherit;font-size:16px;color:#173c52;background:#fff}.geo-hint,.geo-error{font-size:12px;font-weight:400;line-height:1.4;margin:7px 0 0}.geo-hint{color:#526c7b}.geo-error{color:#a32828}.geo-link:focus-visible,.geo-block input:focus-visible{outline:3px solid #176e99;outline-offset:2px}
+
+.field-size{font-size:18px!important;line-height:1.3}.field-grid{font-size:13px;color:#526c7b}.drawing{border:1px solid #d9e6ee;border-radius:12px;background:white;padding:6px;margin-top:12px;overflow:hidden}.drawing svg{width:100%;height:auto;display:block}.drawing svg text{font-size:12px;fill:#173c52;font-family:system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -20,7 +22,15 @@
 <button class="tile" type="button" data-screen="field"><span class="tile-icon" aria-hidden="true">📐</span><span><strong>Свайное поле</strong><small>Просмотр схемы объекта</small></span><span class="chevron" aria-hidden="true">›</span></button>
 <button class="tile" type="button" data-screen="order"><span class="tile-icon" aria-hidden="true">📋</span><span><strong>Карточка заказа</strong><small>Информация о заказчике и объекте</small></span><span class="chevron" aria-hidden="true">›</span></button>
 </div></section>
-<section id="field" hidden aria-labelledby="field-title"><article class="card"><h2 id="field-title" tabindex="-1">Свайное поле</h2><div class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small>Здесь будет схема текущего заказа.</small></div><p class="note">Тестовый интерфейс. Инженерные схемы требуют проверки специалистом.</p></article><button class="primary" type="button" data-screen="order">Карточка заказа</button><button class="back" type="button" data-screen="menu">← Главное меню</button></section>
+<section id="field" hidden aria-labelledby="field-title">
+<article class="card"><h2 id="field-title" tabindex="-1">Свайное поле</h2>
+<div id="field-empty" class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small>Администратор добавляет учебные размеры сообщением в тестовой группе MAX.</small></div>
+<div id="field-plan" hidden>
+<div class="arrival"><span>Дата объекта · тест</span><strong id="field-date"></strong></div>
+<div class="pair"><div class="stat"><span>Длина × ширина</span><strong id="field-size" class="field-size"></strong></div><div class="stat"><span>Количество свай</span><strong id="field-count"></strong></div></div>
+<p class="field-grid" id="field-grid"></p><div class="drawing"><svg id="field-svg" viewBox="0 0 360 310" role="img" aria-label="Учебная прямоугольная сетка свай"></svg></div>
+</div><p class="note">Учебный геометрический эскиз, не проект фундамента. Несущая способность не рассчитана; требуется проверка специалистом.</p>
+</article><button class="primary" type="button" data-screen="order">Карточка заказа</button><button class="back" type="button" data-screen="menu">← Главное меню</button></section>
 <section id="order" hidden aria-labelledby="order-title">
 <article class="card">
 <div class="order-head"><h2 id="order-title" tabindex="-1">Карточка заказа</h2><span class="order-tag" id="order-number">ТЕСТ</span></div>
@@ -50,7 +60,7 @@
 </article>
 <button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button>
 </section>
-<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.3</span></footer>
+<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.4</span></footer>
 </main>
 <script>
 "use strict";
@@ -113,6 +123,57 @@ geo("form").addEventListener("submit",event=>{
 });
 geo("clear").addEventListener("click",()=>{geoDraft=null;closeGeoForm();renderGeo();});
 renderGeo();
+
+function parseFieldPayload(raw){
+ if(typeof raw!=="string")return null;
+ const m=raw.match(/^pf1_(\d{8})_(\d{1,6})_(\d{1,6})_(\d{1,2})_(\d{1,2})$/);
+ if(!m)return null;
+ const [,date,ls,ws,rs,cs]=m;
+ const [length,width,rows,columns]=[ls,ws,rs,cs].map(Number);
+ if(width<1||length<width||length>100000||rows<2||rows>40||columns<2||columns>40||rows*columns>400||length<rows-1||width<columns-1)return null;
+ const y=Number(date.slice(0,4)),mo=Number(date.slice(4,6)),d=Number(date.slice(6,8));
+ const dt=new Date(Date.UTC(y,mo-1,d));
+ if(y<2026||y>2100||dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+ return {date:date.slice(6,8)+"."+date.slice(4,6)+"."+date.slice(0,4),length,width,rows,columns,count:rows*columns};
+}
+function renderField(plan){
+ if(!plan)return;
+ document.getElementById("field-empty").hidden=true;
+ document.getElementById("field-plan").hidden=false;
+ document.getElementById("field-date").textContent=plan.date;
+ const metres=v=>formatAmount.format(v/100)+" м";
+ document.getElementById("field-size").textContent=metres(plan.length)+" × "+metres(plan.width);
+ document.getElementById("field-count").textContent=plan.count+" шт.";
+ document.getElementById("field-grid").textContent="Сетка: "+plan.rows+" × "+plan.columns+"; размеры по осям свай.";
+ const svg=document.getElementById("field-svg"),ns="http://www.w3.org/2000/svg";
+ const add=(tag,attrs,label)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(label!==undefined)el.textContent=label;svg.appendChild(el);};
+ svg.replaceChildren();
+ const scale=Math.min(240/plan.length,200/plan.width),w=plan.width*scale,h=plan.length*scale,x0=(360-w)/2,y0=40+(240-h)/2;
+ const axes=(total,n)=>Array.from({length:n},(_,i)=>i===n-1?total:i*Math.floor(total/(n-1)));
+ const xs=axes(plan.width,plan.columns).map(v=>x0+v*scale),ys=axes(plan.length,plan.rows).map(v=>y0+h-v*scale);
+ for(const x of xs)add("line",{x1:x,x2:x,y1:y0,y2:y0+h,stroke:"#c3a04b","stroke-dasharray":"5 4"});
+ for(const y of ys)add("line",{x1:x0,x2:x0+w,y1:y,y2:y,stroke:"#c3a04b","stroke-dasharray":"5 4"});
+ add("rect",{x:x0,y:y0,width:w,height:h,fill:"none",stroke:"#173c52","stroke-width":1.1});
+ const mark=Math.max(1,Math.min(4,w/(plan.columns-1)*0.28,h/(plan.rows-1)*0.28));
+ for(const x of xs)for(const y of ys)add("rect",{x:x-mark/2,y:y-mark/2,width:mark,height:mark,fill:"#fff",stroke:"#248b8b","stroke-width":1.3});
+ add("line",{x1:x0,y1:y0-15,x2:x0+w,y2:y0-15,stroke:"#173c52"});
+ add("text",{x:x0+w/2,y:y0-20,"text-anchor":"middle"},metres(plan.width));
+ add("line",{x1:x0-15,y1:y0,x2:x0-15,y2:y0+h,stroke:"#173c52"});
+ add("text",{x:x0-22,y:y0+h/2,"text-anchor":"middle",transform:"rotate(-90 "+(x0-22)+" "+(y0+h/2)+")"},metres(plan.length));
+ add("text",{x:180,y:301,"text-anchor":"middle"},"ТЕСТ · НЕ ДЛЯ МОНТАЖА");
+}
+function readMaxField(){
+ const data=window.WebApp?.initDataUnsafe;
+ if(!data)return;
+ // Only non-confidential demo geometry. This is not authentication.
+ renderField(parseFieldPayload(data.start_param));
+}
+readMaxField();
+const maxBridge=document.createElement("script");
+maxBridge.src="https://st.max.ru/js/max-web-app.js";
+maxBridge.async=true;
+maxBridge.onload=readMaxField;
+document.head.appendChild(maxBridge);
 </script>
 </body>
 </html>
