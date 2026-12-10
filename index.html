@@ -9,6 +9,8 @@
 *{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#173c52;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:540px;margin:auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}header{text-align:center;margin:8px 0 24px}h1{font-size:clamp(20px,6vw,27px);letter-spacing:.02em;margin:0 0 8px}h2{font-size:22px;margin:0 0 20px}p{line-height:1.5}.sub{color:#526c7b;font-size:14px;margin:0}.status{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:20px;background:#dceaf3;color:#164c72;font-size:12px;font-weight:600}.menu{display:grid;gap:12px}button{font:inherit;cursor:pointer;border:0;width:100%;text-align:left;color:inherit;touch-action:manipulation}.tile{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e0e9ef;border-radius:18px;padding:21px 16px;box-shadow:0 3px 12px #173c5209;min-height:100px}.tile:hover{background:#f8fcff}.tile-icon{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:14px;background:#e8f4fb;color:#176e99;font-size:26px}.tile strong{display:block;font-size:19px;color:#176e99}.tile small{display:block;font-size:13px;color:#526c7b;margin-top:5px}.chevron{margin-left:auto;color:#718898;font-size:25px}.card{background:white;border:1px solid #e0e9ef;border-radius:18px;padding:20px;box-shadow:0 3px 12px #173c5209}.details{margin:0}.details div{padding:12px 0;border-bottom:1px solid #e6edf2}.details div:last-child{border:0}.details dt{color:#526c7b;font-size:13px;margin-bottom:5px}.details dd{margin:0;font-weight:600;font-size:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.stat{background:#edf5fa;padding:14px 12px;border-radius:12px}.stat span{display:block;color:#526c7b;font-size:12px}.stat strong{display:block;color:#176e99;font-size:25px;margin-top:8px}.price{margin-top:14px;padding:14px 0 0;border-top:1px solid #e6edf2}.price span{font-size:13px;color:#526c7b}.price strong{display:block;font-size:25px;margin-top:4px}.empty{text-align:center;border:1px dashed #9db9ca;border-radius:12px;padding:38px 12px;background:#f6fafc}.empty span{font-size:36px}.empty p{margin:12px 0 4px}.note{font-size:12px;color:#526c7b;line-height:1.5}.back,.primary{display:block;text-align:center;border-radius:12px;padding:15px;margin-top:14px;font-weight:600}.back{background:white;border:1px solid #c6dbe7;color:#176e99}.primary{background:#1676a5;color:white}button:focus-visible{outline:3px solid #176e99;outline-offset:3px}footer{text-align:center;color:#526c7b;font-size:12px;margin-top:28px}[hidden]{display:none!important}
 
 .order-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.order-head h2{margin:0;font-size:21px}.order-tag{font-size:11px;font-weight:700;background:#e8f4fb;color:#176e99;padding:6px 9px;border-radius:9px;white-space:nowrap}.arrival{padding:13px 14px;border-radius:12px;background:#e9f4fa;margin-bottom:8px;border-left:3px solid #1676a5}.arrival span{display:block;font-size:12px;color:#526c7b}.arrival strong{display:block;font-size:20px;margin-top:4px;color:#164c72}.details div{padding:10px 0}.details dd{font-size:16px;overflow-wrap:anywhere}.stat strong{font-variant-numeric:tabular-nums}.price{display:flex;align-items:center;justify-content:space-between;gap:12px}.price strong{font-size:23px;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.demo-toggle{background:transparent;color:#176e99;font-size:13px;text-align:center;padding:10px 4px;border:1px solid #dce8ef;border-radius:10px;margin-top:12px}.note{margin-bottom:0}.revision{display:block;margin-top:4px} @media(max-width:350px){.card{padding:15px}.stat strong{font-size:21px}.price strong{font-size:20px}.order-head h2{font-size:18px}}
+
+.geo-status{margin:6px 0;font-size:14px;color:#526c7b;font-weight:500}.geo-link{display:block;margin:9px 0 4px;padding:12px;border-radius:10px;background:#e9f4fa;color:#176e99;text-align:center;text-decoration:none;font-size:14px;font-weight:700}.geo-edit,.geo-save{display:block;text-align:center;padding:11px 8px;border-radius:10px;margin-top:8px;font-size:14px;font-weight:600}.geo-edit{background:#fff;color:#176e99;border:1px solid #c6dbe7}.geo-save{background:#1676a5;color:white}.geo-block form{margin-top:12px}.geo-block label{display:block;font-size:13px;color:#526c7b;font-weight:500;line-height:1.4}.geo-block input{width:100%;min-width:0;padding:12px 10px;border:1px solid #b7cbd7;border-radius:10px;margin-top:6px;font:inherit;font-size:16px;color:#173c52;background:#fff}.geo-hint,.geo-error{font-size:12px;font-weight:400;line-height:1.4;margin:7px 0 0}.geo-hint{color:#526c7b}.geo-error{color:#a32828}.geo-link:focus-visible,.geo-block input:focus-visible{outline:3px solid #176e99;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -27,6 +29,19 @@
 <div><dt>Имя заказчика</dt><dd id="order-client">—</dd></div>
 <div><dt>Номер телефона</dt><dd id="order-phone">—</dd></div>
 <div><dt>Адрес объекта</dt><dd id="order-address">—</dd></div>
+<div class="geo-block"><dt>📍 Геолокация объекта</dt><dd>
+<p class="geo-status" id="geo-status" aria-live="polite">Метка не добавлена</p>
+<a class="geo-link" id="geo-link" target="_blank" rel="noopener noreferrer" hidden>📍 Открыть на карте ↗</a>
+<button class="geo-edit" id="geo-edit" type="button" aria-expanded="false" aria-controls="geo-form">+ Добавить геолокацию</button>
+<form id="geo-form" hidden>
+<label for="geo-input">Ссылка на карту или координаты (широта, долгота)</label>
+<input id="geo-input" type="text" inputmode="text" autocomplete="off" maxlength="2048" placeholder="Вставьте ссылку или координаты">
+<p class="geo-hint">Яндекс Карты, 2ГИС, Google Maps, OpenStreetMap. Только учебная метка, без данных реальных клиентов.</p>
+<button class="geo-save" type="submit">Сохранить тестовую метку</button>
+<button class="geo-edit" id="geo-clear" type="button">Удалить метку</button>
+<p id="geo-error" class="geo-error" role="alert"></p>
+</form>
+</dd></div>
 </dl>
 <div class="pair"><div class="stat"><span>Количество свай</span><strong id="order-count">—</strong></div><div class="stat"><span>Высота над землёй</span><strong id="order-height">—</strong></div></div>
 <div class="price"><span>Стоимость заказа</span><strong id="order-price">—</strong></div>
@@ -35,7 +50,7 @@
 </article>
 <button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button>
 </section>
-<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.2</span></footer>
+<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.3</span></footer>
 </main>
 <script>
 "use strict";
@@ -52,8 +67,52 @@ function renderOrder(order){
  document.getElementById("order-note").textContent=order?"Вымышленный пример заказа. Автозаполнение из таблиц Виктора ещё не подключено.":"Заказ не загружен. Сотрудникам не нужно заполнять эти поля вручную.";
  const toggle=document.getElementById("toggle-demo");toggle.textContent=order?"Показать пустую карточку":"Показать тестовый пример";toggle.setAttribute("aria-pressed",String(Boolean(order)));
 }
-document.getElementById("toggle-demo").addEventListener("click",()=>{demoVisible=!demoVisible;renderOrder(demoVisible?demoOrder:null);});
+document.getElementById("toggle-demo").addEventListener("click",()=>{demoVisible=!demoVisible;renderOrder(demoVisible?demoOrder:null);closeGeoForm();renderGeo();});
 renderOrder(demoOrder);
+
+let geoDraft=null;
+const geoHosts=new Set(["yandex.ru","www.yandex.ru","yandex.com","www.yandex.com","yandex.kz","yandex.by","maps.yandex.ru","maps.yandex.com","2gis.ru","www.2gis.ru","2gis.com","www.2gis.com","go.2gis.com","maps.google.com","www.google.com","google.com","maps.app.goo.gl","goo.gl","openstreetmap.org","www.openstreetmap.org","osm.org","www.osm.org"]);
+const needsMapsPath=new Set(["yandex.ru","www.yandex.ru","yandex.com","www.yandex.com","yandex.kz","yandex.by","www.google.com","google.com","goo.gl"]);
+function normalizeGeo(raw){
+ const value=raw.trim();
+ if(!value||value.length>2048)return null;
+ const coords=value.match(/^([+-]?\d+(?:\.\d+)?)\s*[,;]\s*([+-]?\d+(?:\.\d+)?)$/);
+ if(coords){
+  const lat=Number(coords[1]),lon=Number(coords[2]);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  return {url:"https://yandex.ru/maps/?pt="+encodeURIComponent(lon+","+lat)+"&z=17&l=map",input:value,label:"Координаты: "+lat+", "+lon};
+ }
+ if(/[\s\\\u0000-\u001f\u007f]/.test(value))return null;
+ const match=value.match(/^https:\/\/([a-z0-9.-]+)(\/[^?#]*)?(?:[?#].*)?$/i);
+ if(!match)return null;
+ const host=match[1].toLowerCase(),path=match[2]||"/";
+ if(!geoHosts.has(host))return null;
+ if(needsMapsPath.has(host)&&!/^\/maps(?:\/|$)/.test(path))return null;
+ return {url:value,input:value,label:"Ссылка на карту добавлена (тест)"};
+}
+const geo=id=>document.getElementById("geo-"+id);
+function renderGeo(){
+ const g=demoVisible?geoDraft:null;
+ geo("status").textContent=g?g.label:"Метка не добавлена";
+ geo("link").hidden=!g;
+ if(g)geo("link").href=g.url;else geo("link").removeAttribute("href");
+ geo("edit").hidden=!demoVisible;
+ geo("edit").textContent=g?"Изменить геолокацию":"+ Добавить геолокацию";
+}
+function closeGeoForm(){geo("form").hidden=true;geo("edit").setAttribute("aria-expanded","false");geo("error").textContent="";geo("input").value="";}
+geo("edit").addEventListener("click",()=>{
+ if(!demoVisible)return;
+ if(!geo("form").hidden){closeGeoForm();return;}
+ geo("form").hidden=false;geo("edit").setAttribute("aria-expanded","true");geo("input").value=geoDraft?.input??"";geo("input").focus();
+});
+geo("form").addEventListener("submit",event=>{
+ event.preventDefault();if(!demoVisible)return;
+ const g=normalizeGeo(geo("input").value);
+ if(!g){geo("error").textContent="Введите корректные координаты или HTTPS-ссылку на поддерживаемую карту.";return;}
+ geoDraft=g;closeGeoForm();renderGeo();
+});
+geo("clear").addEventListener("click",()=>{geoDraft=null;closeGeoForm();renderGeo();});
+renderGeo();
 </script>
 </body>
 </html>
