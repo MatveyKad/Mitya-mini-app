@@ -26,8 +26,8 @@
 </div></section>
 <section id="field" hidden aria-labelledby="field-title">
 <article class="card"><h2 id="field-title" tabindex="-1">Свайное поле</h2>
-<div id="field-empty" class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small>Администратор добавляет учебные размеры сообщением в тестовой группе MAX.</small><button class="demo-toggle" type="button" id="field-example">Посмотреть учебный образец · 32 сваи</button></div>
-<div id="field-plan" hidden><label for="field-select" id="field-select-label" hidden>Выберите дату объекта</label><select id="field-select" hidden aria-label="Дата объекта"></select>
+<label for="field-select" id="field-select-label" hidden>Выберите заказ</label><select id="field-select" hidden aria-label="Выберите заказ"></select><div id="field-empty" class="empty"><span aria-hidden="true">📐</span><p><strong>Схема пока не загружена</strong></p><small id="field-empty-hint">Администратор добавляет учебные размеры сообщением в тестовой группе MAX.</small><button class="demo-toggle" type="button" id="field-example">Посмотреть учебный образец · 32 сваи</button></div>
+<div id="field-plan" hidden>
 <div class="arrival"><span>Дата объекта · тест</span><strong id="field-date"></strong></div>
 <div class="pair"><div class="stat"><span>Длина × ширина</span><strong id="field-size" class="field-size"></strong></div><div class="stat"><span>Количество свай</span><strong id="field-count"></strong></div></div>
 <p class="field-grid" id="field-grid"></p><div class="drawing"><svg id="field-svg" viewBox="0 0 720 864" role="img" aria-label="Учебный размерный чертёж свайного поля"></svg></div><p class="drawing-hint">На узком экране чертёж можно прокручивать по горизонтали.</p>
@@ -36,7 +36,7 @@
 <section id="order" hidden aria-labelledby="order-title">
 <article class="card">
 <div class="order-head"><h2 id="order-title" tabindex="-1">Карточка заказа</h2><span class="order-tag" id="order-number">ТЕСТ</span></div>
-<label for="order-select" id="order-select-label" hidden>Дата объекта</label><select id="order-select" hidden aria-label="Дата объекта"></select><div class="arrival"><span>Дата и время прибытия</span><strong id="order-arrival">—</strong></div>
+<label for="order-select" id="order-select-label" hidden>Выберите заказ</label><select id="order-select" hidden aria-label="Выберите заказ"></select><div class="arrival"><span>Дата и время прибытия</span><strong id="order-arrival">—</strong></div>
 <dl class="details">
 <div><dt>Имя заказчика</dt><dd id="order-client">—</dd></div>
 <div><dt>Номер телефона</dt><dd id="order-phone">—</dd></div>
@@ -62,7 +62,7 @@
 </article>
 <button class="primary" type="button" data-screen="field">📐 Свайное поле</button><button class="back" type="button" data-screen="menu">← Главное меню</button>
 </section>
-<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.7</span></footer>
+<footer>МИТЯ · Система управления · TEST<span class="revision">Версия 0.8</span></footer>
 </main>
 <script>
 "use strict";
@@ -78,7 +78,7 @@ const geoByOrder=new Map();
 function renderOrder(order){
  const values={number:order?.number??"ТЕСТ",arrival:order?.arrival??"Не указано",client:order?.client??"Не указано",phone:order?.phone??"Не указан",address:order?.address??"Не указан",count:order?.count!=null?formatAmount.format(order.count)+" шт.":"— шт.",height:order?.height!=null?formatAmount.format(order.height)+" см":"— см",price:order?.price!=null?formatAmount.format(order.price)+" ₽":"— ₽"};
  for(const [key,value] of Object.entries(values)){document.getElementById("order-"+key).textContent=value;}
- document.getElementById("order-note").textContent=order?"Учебный объект. Количество свай и дата общие со схемой. Остальные данные пока не загружены из таблицы Виктора.":"Заказ не загружен. Сотрудникам не нужно заполнять эти поля вручную.";
+ document.getElementById("order-note").textContent=order?(order.synced?"Учебный заказ из MAX. Дата, количество, высота и стоимость взяты из одного сохранённого заказа. Имя, телефон и адрес — тестовые.":"Учебный объект. Количество свай и дата общие со схемой. Остальные данные пока не загружены из таблицы Виктора."):"Заказ не загружен. Сотрудникам не нужно заполнять эти поля вручную.";
  const toggle=document.getElementById("toggle-demo");toggle.textContent=order?"Закрыть учебный пример":"Посмотреть учебный пример";toggle.setAttribute("aria-pressed",String(Boolean(order)));
 }
 document.getElementById("toggle-demo").addEventListener("click",()=>{if(loadedPlans.length)return;selectOrder(activeOrder?null:demoPlan);});
@@ -123,9 +123,9 @@ geo("form").addEventListener("submit",event=>{
  event.preventDefault();if(!demoVisible)return;
  const g=normalizeGeo(geo("input").value);
  if(!g){geo("error").textContent="Введите корректные координаты или HTTPS-ссылку на поддерживаемую карту.";return;}
- geoDraft=g;if(activeOrder)geoByOrder.set(activeOrder.date,g);closeGeoForm();renderGeo();
+ geoDraft=g;if(activeOrder)geoByOrder.set(orderKey(activeOrder),g);closeGeoForm();renderGeo();
 });
-geo("clear").addEventListener("click",()=>{geoDraft=null;if(activeOrder)geoByOrder.delete(activeOrder.date);closeGeoForm();renderGeo();});
+geo("clear").addEventListener("click",()=>{geoDraft=null;if(activeOrder)geoByOrder.delete(orderKey(activeOrder));closeGeoForm();renderGeo();});
 renderGeo();
 
 function parseFieldPayload(raw){
@@ -205,40 +205,67 @@ function parseFieldList(raw){
  if(plans.some(p=>!p)||new Set(plans.map(p=>p.date)).size!==plans.length)return [];
  return plans.sort((a,b)=>a.date.split(".").reverse().join("").localeCompare(b.date.split(".").reverse().join("")));
 }
+function parseOrderList(raw){
+ if(typeof raw!=="string"||raw.length>512)return [];
+ if(!raw.startsWith("po1_"))return parseFieldList(raw);
+ const entries=raw.slice(4).split("__");
+ if(entries.length>10)return [];
+ const plans=[];
+ for(const e of entries){
+  const m=e.match(/^(\d{1,9})_(\d{8})_(\d{4})_(\d{1,3})_(\d{1,7})_(\d{1,12})_(\d{1,6})_(\d{1,6})_(\d{1,2})_(\d{1,2})$/);
+  if(!m)return [];
+  const [,id,day,clock,cs,hs,ps,ls,ws,rs,cols]=m;
+  const [count,height,price,length,width,rows,columns]=[cs,hs,ps,ls,ws,rs,cols].map(Number);
+  const y=Number(day.slice(0,4)),mo=Number(day.slice(4,6)),d=Number(day.slice(6)),dt=new Date(Date.UTC(y,mo-1,d));
+  if(Number(id)<1||y<2026||y>2100||dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d||Number(clock.slice(0,2))>23||Number(clock.slice(2))>59||count<1||count>400||height>1000000||price>100000000000)return [];
+  const hasField=Boolean(length||width||rows||columns);
+  if(hasField){const p=parseFieldPayload("pf1_"+day+"_"+ls+"_"+ws+"_"+rs+"_"+cols);if(!p||p.count!==count)return [];}
+  plans.push({id:Number(id),date:day.slice(6)+"."+day.slice(4,6)+"."+day.slice(0,4),clock:clock.slice(0,2)+":"+clock.slice(2),count,height:height/100,price:price/100,length,width,rows,columns,hasField,synced:true});
+ }
+ if(new Set(plans.map(p=>p.id)).size!==plans.length)return [];
+ return plans;
+}
+function orderKey(plan){return plan?.id!=null?"order-"+plan.id:plan?.date;}
 let loadedPlans=[];
 const fieldSelect=document.getElementById("field-select"),orderSelect=document.getElementById("order-select");
 function selectOrder(plan){
  activeOrder=plan;
  demoVisible=Boolean(plan);
- geoDraft=plan?geoByOrder.get(plan.date)||null:null;
+ geoDraft=plan?geoByOrder.get(orderKey(plan))||null:null;
  closeGeoForm();renderGeo();
+ const empty=document.getElementById("field-empty"),drawing=document.getElementById("field-plan"),example=document.getElementById("field-example");
+ example.hidden=Boolean(loadedPlans.length);
  if(plan){
   const index=loadedPlans.indexOf(plan);
   if(index>=0){fieldSelect.value=String(index);orderSelect.value=String(index);}
-  const order={number:plan===demoPlan?"ОБРАЗЕЦ":"ТЕСТ · "+plan.date,arrival:plan===demoPlan?null:plan.date+" · время не указано",count:plan.count};
+  const order={number:plan===demoPlan?"ОБРАЗЕЦ":plan.id!=null?"ТЕСТ №"+plan.id:"ТЕСТ · "+plan.date,arrival:plan===demoPlan?null:plan.date+" · "+(plan.clock||"время не указано"),count:plan.count};
+  if(plan.synced)Object.assign(order,{synced:true,client:"Учебный заказчик",phone:"+7 (000) 000-00-00",address:"Учебный адрес",height:plan.height,price:plan.price});
   renderOrder(order);
-  renderField(plan);
+  if(plan.synced&&!plan.hasField){
+   empty.hidden=false;drawing.hidden=true;
+   document.getElementById("field-empty-hint").textContent="Заказ №"+plan.id+" · "+plan.count+" свай. Схема появится после добавления длины и ширины администратором.";
+  }else renderField(plan);
  }else{
   renderOrder(null);
-  document.getElementById("field-empty").hidden=false;
-  document.getElementById("field-plan").hidden=true;
+  empty.hidden=false;drawing.hidden=true;
+  document.getElementById("field-empty-hint").textContent="Администратор добавляет учебные размеры сообщением в тестовой группе MAX.";
  }
  document.getElementById("toggle-demo").hidden=loadedPlans.length>0;
 }
 for(const sel of [fieldSelect,orderSelect])sel.addEventListener("change",()=>{const p=loadedPlans[Number(sel.value)];if(p)selectOrder(p);});
 function readMaxField(){
- // Launch payload is only for non-confidential test geometry, not authentication.
- const plans=parseFieldList(window.WebApp?.initDataUnsafe?.start_param);
+ // Explicitly synthetic test records only; never a production data/auth channel.
+ const plans=parseOrderList(window.WebApp?.initDataUnsafe?.start_param);
  if(!plans.length)return;
- const previous=activeOrder?.date;
+ const previous=orderKey(activeOrder);
  loadedPlans=plans;
  for(const sel of [fieldSelect,orderSelect]){
   sel.replaceChildren();
-  plans.forEach((p,i)=>{const el=document.createElement("option");el.value=String(i);el.textContent=p.date+" · "+p.count+" свай";sel.appendChild(el);});
+  plans.forEach((p,i)=>{const el=document.createElement("option");el.value=String(i);el.textContent=(p.id!=null?"№"+p.id+" · ":"")+p.date+" · "+p.count+" свай";sel.appendChild(el);});
   sel.hidden=plans.length<2;
  }
  for(const id of ["field-select-label","order-select-label"])document.getElementById(id).hidden=plans.length<2;
- selectOrder(plans.find(p=>p.date===previous)||plans[0]);
+ selectOrder(plans.find(p=>orderKey(p)===previous)||plans[0]);
 }
 readMaxField();
 const maxBridge=document.createElement("script");
