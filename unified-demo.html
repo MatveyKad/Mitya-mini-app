@@ -4,6 +4,7 @@ form label{display:block;margin:12px 0;font-weight:600}form input,form select{di
 "use strict";
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat("ru-RU"),published=new Map(),reports=new Map(),drafts=new Map();
 let storage=null,storageError=false;
+const draftWrites=new Map();
 let tab="overview",unit=2;
 const tabs=[["overview","Главное меню"],["victor","Кабинет Виктора"],["worker","Работники · заказы"],["maintenance","Техника и ТО"],["roles","Управление доступом"],["example","Образец свайного поля"]];
 
@@ -14,10 +15,10 @@ function readStorage(db){return new Promise((resolve,reject)=>{const tx=db.trans
 function writeStorage(ops){if(!storage)return Promise.reject(Error("Local storage unavailable"));return new Promise((resolve,reject)=>{const tx=storage.transaction("records","readwrite"),store=tx.objectStore("records");for(const [action,key,value] of ops){if(action==="delete")store.delete(key);else if(action==="add")store.add(value,key);else store.put(value,key)}tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||Error("Local write failed"))})}
 function keyFor(o){return o.unit+":"+o.id}
 function fingerprint(o){return JSON.stringify([o.client,o.phone,o.address,o.arrival,o.count,o.pileSection,o.pileLength,o.height,o.price])}
-async function rememberOrder(o){const k=keyFor(o);if(reports.has(k))throw Error("Заказ завершён.");const copy=JSON.parse(JSON.stringify(o));if(storage)await writeStorage([["put","order:"+k,copy]]);published.set(k,copy)}
+async function rememberOrder(o){const k=keyFor(o);if(reports.has(k))throw Error("Заказ завершён.");const copy=JSON.parse(JSON.stringify(o));if(!storage)throw Error("Локальное хранилище недоступно");await writeStorage([["put","order:"+k,copy]]);published.set(k,copy)}
 function nextOrderId(){return Math.max(0,...Array.from(published.values()).filter(o=>o.id<9000).map(o=>o.id))+1}
-async function persistDraft(k,d){if(reports.has(k))return;const copy=JSON.parse(JSON.stringify(d));drafts.set(k,copy);await writeStorage([["put","draft:"+k,copy]])}
-async function completeReport(k,r){if(reports.has(k))throw Error("Отчёт уже принят.");if(storage)await writeStorage([["add","report:"+k,r],["delete","draft:"+k]]);else throw Error("Нет постоянного локального хранилища");reports.set(k,r);drafts.delete(k)}
+function persistDraft(k,d){if(reports.has(k))return Promise.resolve();const copy=JSON.parse(JSON.stringify(d));drafts.set(k,copy);const work=(draftWrites.get(k)||Promise.resolve()).catch(()=>{}).then(()=>reports.has(k)?undefined:writeStorage([["put","draft:"+k,copy]]));draftWrites.set(k,work);return work}
+async function completeReport(k,r){await (draftWrites.get(k)||Promise.resolve()).catch(()=>{});if(reports.has(k))throw Error("Отчёт уже принят.");if(storage)await writeStorage([["add","report:"+k,r],["delete","draft:"+k]]);else throw Error("Нет постоянного локального хранилища");reports.set(k,r);drafts.delete(k)}
 async function restoreStorage(){try{storage=await openStorage();for(const [k,v] of await readStorage(storage)){if(typeof k!=="string"||!v)continue;if(k.startsWith("order:"))published.set(k.slice(6),v);if(k.startsWith("report:"))reports.set(k.slice(7),v);if(k.startsWith("draft:"))drafts.set(k.slice(6),v)}for(const k of reports.keys())drafts.delete(k)}catch(e){storage=null;storageError=true}}
 function node(tag,text,root){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;root.appendChild(n);return n}
 function btn(text,fn,root){const b=node("button",text,root);b.type="button";b.addEventListener("click",fn);return b}
@@ -72,7 +73,7 @@ function reportForm(o){const root=$("worker");root.replaceChildren();node("h2","
  const old=drafts.get(key);
  if(old){count.value=old.count??o.count;head.value=old.head||"";w1.value=old.w1||"";w2.value=old.w2||"";days.value=old.days??1;paid.value=old.paid||"";pictures=Array.isArray(old.photos)?old.photos.slice():[];status.textContent=old.fingerprint===fingerprint(o)?"Черновик восстановлен":"Карточка заказа изменилась. Проверь восстановленные данные и сумму перед отправкой."}
  function snapshot(){return {fingerprint:fingerprint(o),count:count.value,head:head.value,w1:w1.value,w2:w2.value,days:days.value,paid:paid.value,photos:pictures.slice(),updatedAt:new Date().toISOString()}}
- function save(){const revision=++seq,d=snapshot();drafts.set(key,d);status.textContent="Сохраняем черновик…";pending=pending.catch(()=>{}).then(()=>persistDraft(key,d)).then(()=>{if(revision===seq)status.textContent="✓ Черновик сохранён на устройстве"}).catch(()=>{if(revision===seq)status.textContent="Не удалось сохранить черновик. Не закрывай меню.";});return pending}
+ function save(){const revision=++seq,d=snapshot();drafts.set(key,d);status.textContent="Сохраняем черновик…";pending=persistDraft(key,d).then(()=>{if(revision===seq)status.textContent="✓ Черновик сохранён на устройстве"}).catch(()=>{if(revision===seq)status.textContent="Не удалось сохранить черновик. Не закрывай меню.";});return pending}
  function redrawPhotos(){gallery.replaceChildren();photoInfo.textContent=pictures.length?"Прикреплено: "+pictures.length:"Фото не прикреплены";pictures.forEach((url,i)=>{const wrap=node("div",undefined,gallery),img=node("img",undefined,wrap);img.src=url;img.alt="Фото "+(i+1);btn("Удалить фото "+(i+1),()=>{if(sending||processing)return;pictures.splice(i,1);redrawPhotos();save()},wrap)})}
  function busy(){send.disabled=processing||sending;files.disabled=processing||sending}
  redrawPhotos();
